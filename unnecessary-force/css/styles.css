@@ -1,0 +1,126 @@
+:root {
+  --background: #151515;
+  --cream: #f2ebdd;
+  --orange: #ff5a1f;
+  --line: #48443e;
+}
+
+
+
+* {
+  box-sizing: border-box;
+  border:0px solid red;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--cream);
+  font: 1rem / 1.6 system-ui, sans-serif;
+}
+
+.container {
+  width: min(calc(100% - 2rem), 68rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--cream);
+  color: var(--background);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.brand-tagline,
+.demo-notice {
+  margin-block: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.hero {
+  padding-block: clamp(2.5rem, 8vw, 6rem);
+}
+
+.hero-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  outline: 0px solid lime;
+}
+
+.eyebrow {
+  margin-block: 0 0.75rem;
+  color: var(--orange);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero-description {
+  max-width: 42ch;
+  margin-block: 1.25rem;
+}
+
+.hero .button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: var(--orange);
+  color: var(--background);
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hero-artwork img {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin-inline: auto;
+  border:1px solid var(--orange);
+}
+
+@media (min-width: 48rem) {
+  .hero-layout {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+}

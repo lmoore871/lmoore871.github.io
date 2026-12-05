@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="A fictional Unnecessary Force Coffee giveaway landing page created as a portfolio demonstration.">
+		<title>Win a Year of Coffee | Unnecessary Force Coffee</title>
+		<link rel="stylesheet" href="css/styles.css">
+		<script src="script/script.js" defer></script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">
+		 Skip to main content
+		</a>
+		<header class="site-header">
+			<div class="container">
+				<a class="brand" href="./">
+					Unnecessary Force Coffee
+				</a>
+				<p class="brand-tagline">
+					Ordinary tasks. Excessive commitment.
+				</p>
+			</div>
+		</header>
+		<main id="main-content">
+			<section class="hero" aria-labelledby="hero-heading">
+			<div class="container hero-layout">
+			<div class="hero-content">
+				<p class="eyebrow">Operation: Year-Long Supply</p>
+				<h1 id="hero-heading">
+				Your next 365 days. Unnecessarily fueled.
+				</h1>
+				<p class="hero-description">
+				Enter for a chance to win a year supply of Standard Issue Dark Roast. Because laundry isn&apos;t going to fold itself
+				</p>
+				<a class="button" href="#entry">
+				Enter to win
+				</a>
+			</div>
+			<div class="hero-artwork">
+      <img
+        src="images/Unnecessary_force_label.png" width="100%" height="auto"
+        alt="Unnecessary Force Coffee Standard Issue Dark Roast" 
+      >
+    </div>
+			
+			</div>
+	
+			
+			</section>
+		<!-- Prize Details -->
+			<section class="prize-section" aria-labelledby="prize-heading">
+				<div class="container"	>
+				<p class="eyebrow">Your mission supplies</p>
+				<h2 id="prize-heading">Twelve months. Countless ordinary mission</h2>
+				<p>The proposed prize: one 12-ounce bag of Standard Issue Dark Roast delivered each month for 12 months.</p>
+				<ul class="prize-list">
+				<li>12 bags of Standard Issue Dark Roast.</li>
+				<li>One delivery each month for a year.</li>
+				<li>Excessive preperation for completely ordinary days.</li>
+				</ul>
+				</div>
+			</section>
+		<!-- Entry form -->
+		<section class="entry-section" id="entry" aria-labelledby="entry-heading">
+		<div class="container">
+			<p class="eyebrow">Request your supply drop</p>
+			<h2 id="entry-heading">Report for coffee.</h2>
+			<p id="form-instructions">
+			All fields are required.
+			</p>
+		<form class="entry-form" id="entry-form" aria-describedby="form-instructions">
+		<div class="form-field">
+			<label for="first-name">First name (required)</label>
+			<input
+			type="text"
+			id="first-name"
+			name="firstname"
+			autocomplete="given-name"
+			required
+			>
+		</div>
+		<div class="form-field">
+  <label for="email">Email address (required)</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    autocomplete="email"
+    required
+  >
+</div>
+
+		<div class="form-field form-field-checkbox">
+		<input type="checkbox" id="demo-acknowledgment" required>
+		<label for="demo-acknowledgment">
+		 I understand this is a portfolio demonstration
+         and not a real giveaway.
+		</label>
+		</div>
+		<!-- Enabled when we implement the JavaScript. -->
+		<button class="button" type="submit" id="entry-submit" aria-describedby="form-status" disabled>
+		Enter to win
+		</button>
+		<p id="form-status" role="status"></p>
+
+		</form>
+		</div>
+		</section>
+		</main>
+	<footer class="site-footer">
+    <div class="container">
+      <p>Unnecessary Force Coffee</p>
+      <p>Ordinary tasks. Excessive commitment.</p>
+      <p>A fictional campaign. A real portfolio project.</p>
+    </div>
+  </footer>
+	</body>
+</html>
