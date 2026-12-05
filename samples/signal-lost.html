@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>SIGNAL LOST Email | Laurence E. Moore</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-layout">
+      <a class="site-name" href="index.html">Laurence E. Moore</a>
+
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro container" aria-labelledby="project-heading">
+      <p class="eyebrow">Self-initiated concept project</p>
+
+      <h1 id="project-heading">SIGNAL LOST premiere email</h1>
+
+      <p>
+        <a class="button" href="samples/signal-lost/index.html">
+          View email sample
+        </a>
+      </p>
+
+      <p>
+        Download the project files:
+        <a href="samples/signal-lost/index.mjml" download>
+          MJML source
+        </a>
+        &middot;
+        <a href="samples/signal-lost/index.html" download>
+          Compiled HTML
+        </a>
+      </p>
+
+      <p class="intro-description">
+        A premiere-ticket promotion for a fictional science-fiction
+        thriller, built with MJML and featuring AI-generated hero artwork.
+      </p>
+
+      <p>
+        <a href="index.html#work">Back to selected work</a>
+      </p>
+    </section>
+
+    <section class="case-study container" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Project overview</h2>
+
+      <p>
+        The goal was to create a cinematic promotional email with a
+        focused sequence: introduce the film, establish its atmosphere,
+        present a short story teaser, and invite readers to enter
+        a premiere-ticket contest.
+      </p>
+
+      <p>
+        SIGNAL LOST is a fictional film. The email and promotion
+        were created solely as a portfolio demonstration.
+      </p>
+
+      <h2>My contribution</h2>
+
+      <p>
+        I built and refined the email in BBEdit using MJML, with
+        AI assistance for concept development, copy, artwork, and
+        implementation guidance. I worked through the source markup,
+        image placement, typography, spacing, and local preview workflow.
+      </p>
+
+      <h2>Build approach</h2>
+
+      <ul>
+        <li>
+          MJML source compiled locally into HTML using its
+          command-line tool.
+        </li>
+        <li>
+          A 600-pixel email layout organized into title, hero,
+          story teaser, contest, and footer sections.
+        </li>
+        <li>
+          A dark navy palette with white headings, light blue-gray
+          body copy, and cyan accents.
+        </li>
+        <li>
+          Separate text and hero artwork, with descriptive
+          alternative text for the image.
+        </li>
+        <li>
+          A local preview server and MJML watch mode to review
+          changes after saving the source.
+        </li>
+      </ul>
+
+      <h2>AI-assisted creative workflow</h2>
+
+      <p>
+        The hero artwork was generated with AI from a brief describing
+        a lone astronaut, a dark observation corridor, an eclipsed
+        planet, and restrained cyan and red lighting. The artwork
+        was kept free of lettering so the film title and campaign
+        copy could remain separate elements in the email.
+      </p>
+
+      <p>
+        I integrated the selected artwork into the MJML layout and
+        reviewed its appearance alongside the campaign typography,
+        colors, and call to action.
+      </p>
+
+      <h2>Testing and current status</h2>
+
+      <p>
+        I reviewed the compiled email locally and used browser
+        developer tools to check its layout at multiple viewport
+        sizes. The image, text, and button remained responsive
+        in those checks.
+      </p>
+
+      <p>
+        Email-client rendering tests are still pending. Browser
+        viewport checks are not presented as verification of
+        compatibility across email clients.
+      </p>
+
+      <p>
+        This is not a live campaign. The contest button uses a
+        placeholder destination, no entries are collected, and
+        no campaign performance results are claimed.
+      </p>
+
+      <h2>What I refined</h2>
+
+      <p>
+        During development, I corrected a prematurely closed text
+        component tag, removed an extra section opening tag,
+        adjusted headline-to-body spacing, and verified that the
+        hero image loaded in the local preview.
+      </p>
+
+      <p>
+        I also established a repeatable editing workflow:
+        edit the MJML source in BBEdit, save to trigger compilation,
+        and refresh the browser to review the generated HTML.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Laurence E. Moore — Email Developer &amp; Digital Producer</p>
+    </div>
+  </footer>
+</body>
+</html>
