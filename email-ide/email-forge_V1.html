@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Email-Forge V1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--lh:18px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:13px system-ui,sans-serif;background:#1e1f26;color:#ddd;height:100vh;height:100dvh;display:flex;flex-direction:column}
+body.dragging{user-select:none;cursor:col-resize}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#14151a;border-bottom:1px solid #333;flex-wrap:wrap}
+header h1{font-size:15px;margin:0 12px 0 0;color:#7cc4ff}
+button,select,input,a.btn{background:#2d2f3a;color:#eee;border:1px solid #444;border-radius:4px;padding:5px 9px;font:inherit;cursor:pointer;text-decoration:none}
+button:hover,a.btn:hover{background:#3b3e4d}.pri{background:#2b7de9;border-color:#2b7de9}
+button.act,#mnav button.on{background:#3a4a66;border-color:#7cc4ff}
+main{flex:1;display:flex;min-height:0}
+aside{flex:none;width:260px;overflow:auto;background:#181920;padding:8px}
+.item{padding:7px 9px;margin:4px 0;background:#242633;border:1px solid #333;border-radius:4px;cursor:grab}
+.item:hover{border-color:#7cc4ff}.item small{display:block;color:#8a8fa3;margin-top:2px}
+.tabs{display:flex;gap:4px;margin-bottom:6px}.tabs button{flex:1;padding:5px 2px}.tabs .on{background:#2b7de9}
+.split{flex:none;width:7px;background:#2a2c36;cursor:col-resize;position:relative;touch-action:none}
+.split:hover,.split.on{background:#2b7de9}
+.split::after{content:"⋮";position:absolute;top:50%;left:0;width:7px;text-align:center;color:#8a8fa3;font-size:14px;transform:translateY(-50%)}
+.col{display:none!important}
+#ed{flex:1;display:flex;flex-direction:column;min-width:120px}
+#wrap{flex:1;display:flex;min-height:0}
+#ln{width:42px;flex:none;background:#14151a;color:#666;text-align:right;padding:8px 6px;font:12px/var(--lh) monospace;overflow:hidden;white-space:pre;user-select:none}
+#ln.w{white-space:normal}#ln div{line-height:var(--lh);overflow:hidden}
+#code,#mirror{font:12px/var(--lh) Consolas,Menlo,monospace;padding:8px;tab-size:2}
+#code{flex:1;min-width:0;background:#1a1b22;color:#d8e1ff;border:0;resize:none;white-space:pre;overflow:auto;outline:none;border-radius:0}
+#code.wrap{white-space:pre-wrap;overflow-wrap:break-word;overflow-x:hidden}
+#mirror{position:absolute;left:-99999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;box-sizing:border-box}
+#code.drag{outline:2px dashed #7cc4ff}
+#pv{flex:none;width:45%;display:flex;flex-direction:column;background:#555;min-width:0}
+#bar{padding:6px;background:#14151a;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#stage{flex:1;overflow:auto;display:flex;justify-content:center;padding:10px;min-height:0}
+iframe{background:#fff;border:0;height:100%;width:100%;max-width:100%;transition:width .2s}
+body.pdrag iframe{pointer-events:none}
+#status{padding:4px 10px;background:#14151a;color:#8a8fa3;font-size:11px;display:flex;justify-content:space-between;gap:8px}
+#mnav,#mtools,.mh{display:none}
+.dh{display:inline}
+@media (max-width:800px){
+ :root{--lh:24px}
+ body{font-size:14px}
+ header{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;gap:6px}
+ header>*{flex:none}
+ header h1{font-size:14px;margin-right:2px}
+ .hide-m{display:none!important}
+ button,select,input,a.btn{min-height:40px;padding:6px 12px;font-size:15px}
+ select,#q{font-size:16px}
+ main{display:block;position:relative}
+ .split{display:none!important}
+ main>#side,main>#ed,main>#pv{width:100%!important;height:100%;max-width:none}
+ main[data-view=side]>#ed,main[data-view=side]>#pv,main[data-view=code]>#side,main[data-view=code]>#pv,main[data-view=prev]>#side,main[data-view=prev]>#ed{display:none!important}
+ main[data-view=side]>#side{display:block!important}
+ main[data-view=code]>#ed{display:flex!important}
+ main[data-view=prev]>#pv{display:flex!important}
+ #ln,#code,#mirror{font-size:16px}
+ #ln{width:48px}
+ .item{padding:13px 12px;cursor:pointer}
+ .tabs button{min-height:44px}
+ #bar button{min-height:40px}
+ #mtools{display:flex;gap:6px;padding:6px;background:#14151a;border-top:1px solid #333;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #mtools button{flex:none}
+ #mnav{display:flex;background:#14151a;border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom)}
+ #mnav button{flex:1;min-height:52px;border-radius:0;border:0;border-right:1px solid #333;font-size:15px}
+ #mnav button:last-child{border-right:0}
+ #status{font-size:12px}
+ .dh{display:none}.mh{display:inline}
+ #msg{position:fixed;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));background:#1f3d28;border:1px solid #2e7d4a;border-radius:6px;padding:8px 10px;z-index:20;color:#bff0cc;white-space:normal}
+ #msg:empty{display:none}
+}
+</style></head><body>
+<header><h1>✉ Email-Forge V1</h1>
+<label>Template <select id="tpl"></select></label><button id="load">Load</button>
+<button id="bUndo" title="Undo (Ctrl/⌘+Z)">↶ Undo</button><button id="bRedo" title="Redo (Ctrl/⌘+Shift+Z or Ctrl+Y)">↷ Redo</button>
+<button id="fmt" class="pri">Format<span class="dh"> ⇧⌘F</span></button>
+<label>Indent <select id="ind"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="t">Tab</option></select></label>
+<button id="bWrap" title="Word wrap (Alt+Z)">↵ Wrap</button>
+<button id="copy">Copy HTML</button><button id="dl">Download .html</button><button id="size">Size check</button>
+<span class="hide-m" style="border-left:1px solid #444;height:20px"></span>
+<button id="bSide" class="act hide-m" title="Show/hide sidebar">☰ Sidebar</button>
+<button id="bPrev" class="act hide-m" title="Show/hide preview">◫ Preview</button>
+<button id="bFocus" class="hide-m" title="Code only (Ctrl+\)">⛶ Focus code</button>
+<button id="bReset" class="hide-m" title="Reset pane sizes">↺ Reset</button>
+<a class="btn" href="email-forge_V1_help.html" target="_blank">? Help</a>
+<span id="msg" style="color:#8f8"></span></header>
+<main id="main" data-view="code">
+<aside id="side">
+<div class="tabs"><button id="t1" class="on">Components</button><button id="t2">MSO Snippets</button></div>
+<input id="q" placeholder="Search..." style="width:100%;margin-bottom:6px">
+<div id="list"></div>
+<p style="color:#8a8fa3;font-size:11px"><span class="dh">Drag onto the code editor (inserts at the drop line) or the preview (inserts at the DROP marker). Click an item to insert at the caret.</span><span class="mh">Tap an item to add it. Until you tap into the code, items are added just above the footer (the DROP marker). After that, they go at your cursor.</span></p>
+</aside>
+<div class="split" id="s1" title="Drag to resize. Double-click to collapse or restore the sidebar."></div>
+<section id="ed"><div id="wrap"><div id="ln">1</div><textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off"></textarea></div>
+<div id="mtools"><button id="mUndo">↶</button><button id="mRedo">↷</button><button id="mOut">⇤</button><button id="mTab">⇥</button><button id="mFmt" class="pri">Format</button><button id="mWrap">↵ Wrap</button></div>
+<div id="status"><span id="pos">Ln 1, Col 1</span><span id="bytes"></span></div></section>
+<div class="split" id="s2" title="Drag to resize. Double-click to collapse or restore the preview."></div>
+<section id="pv"><div id="bar"><button data-w="100%">Desktop</button><button data-w="600px">600</button><button data-w="375px">Mobile 375</button><button data-w="320px">320</button><button id="dark">Dark mode sim</button></div>
+<div id="stage"><iframe id="fr" title="preview"></iframe></div></section>
+</main>
+<nav id="mnav"><button id="mnS">☰ Insert</button><button id="mnC" class="on">✎ Code</button><button id="mnP">▢ Preview</button></nav>
+<div id="mirror" aria-hidden="true"></div>
+<script>
+const $=id=>document.getElementById(id),code=$("code"),fr=$("fr");
+const mq=window.matchMedia("(max-width:800px)"),isMobile=()=>mq.matches;
+const lhPx=()=>parseFloat(getComputedStyle(code).lineHeight)||18;
+const btn=(t,u,c)=>`<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="${c}" style="border-radius:4px"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${u}" style="height:46px;v-text-anchor:middle;width:200px" arcsize="9%" stroke="f" fillcolor="${c}"><w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold">${t}</center></v:roundrect><![endif]--><!--[if !mso]><!--><a href="${u}" style="display:inline-block;padding:13px 28px;font:bold 16px Arial,sans-serif;color:#ffffff;text-decoration:none;border-radius:4px;background:${c}">${t}</a><!--<![endif]--></td></tr></table>`;
+const head=(t)=>`<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<title>${t}</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+<style>
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}img{-ms-interpolation-mode:bicubic;border:0;display:block}
+body{margin:0;padding:0;width:100%!important;background:#f2f4f7}
+@media screen and (max-width:600px){.w{width:100%!important}.stack{display:block!important;width:100%!important}.pad{padding:20px!important}.h1{font-size:26px!important}.fluid{width:100%!important;height:auto!important}}
+@media (prefers-color-scheme:dark){.dm-bg{background:#121212!important}.dm-card{background:#1e1e1e!important}.dm-t{color:#eeeeee!important}}
+</style></head>
+<body><div style="display:none;max-height:0;overflow:hidden;mso-hide:all">Preheader text goes here.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="dm-bg" bgcolor="#f2f4f7"><tr><td align="center" style="padding:20px 10px">
+<!--[if mso]><table role="presentation" width="600" align="center"><tr><td><![endif]-->
+<table role="presentation" class="w dm-card" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px">
+`;
+const foot=`<!-- DROP -->
+<tr><td class="pad" align="center" style="padding:24px;font:12px/18px Arial,sans-serif;color:#888">Company Inc · 123 Main St, Chicago, IL<br><a href="{{unsubscribe}}" style="color:#888">Unsubscribe</a></td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table></body></html>`;
+const hero=(h,p,b)=>`<tr><td class="pad dm-t" align="center" style="padding:40px 40px 20px;font-family:Arial,sans-serif"><h1 class="h1" style="margin:0 0 12px;font-size:32px;color:#222">${h}</h1><p style="margin:0 0 24px;font-size:16px;line-height:24px;color:#555">${p}</p>${b?btn(b,"https://example.com","#2b7de9"):""}</td></tr>
+`;
+const img=(w,h,t)=>`<tr><td><img class="fluid" src="https://placehold.co/${w}x${h}/2b7de9/ffffff?text=${t}" width="${w}" alt="${t}" style="width:100%;max-width:${w}px;height:auto"></td></tr>
+`;
+const row=(t)=>`<tr><td class="pad dm-t" style="padding:20px 40px;font:15px/22px Arial,sans-serif;color:#444"><h2 style="margin:0 0 8px;font-size:20px;color:#222">${t}</h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</td></tr>
+`;
+const T={};
+T["1. Newsletter (single column)"]=head("Newsletter")+hero("Your Weekly Digest","Top stories, tips, and updates curated for you.","Read More")+img(600,260,"Featured")+row("Story one")+row("Story two")+row("Story three")+foot;
+T["2. Promotional / Sale"]=head("Sale")+img(600,200,"Logo+Banner")+hero("48 Hours Only: 40% Off","Use code SAVE40 at checkout. Ends Sunday midnight.","Shop the Sale")+`<tr><td style="padding:10px 20px"><!--[if mso]><table role="presentation" width="560"><tr><td width="280" valign="top"><![endif]--><div class="stack" style="display:inline-block;width:100%;max-width:280px;vertical-align:top"><table role="presentation" width="100%"><tr><td style="padding:10px;font:14px Arial,sans-serif;text-align:center"><img src="https://placehold.co/240x240/eee/333?text=Product+A" width="240" alt="Product A" style="width:100%;max-width:240px;height:auto;margin:auto"><p>Product A<br><b>$29</b></p></td></tr></table></div><!--[if mso]></td><td width="280" valign="top"><![endif]--><div class="stack" style="display:inline-block;width:100%;max-width:280px;vertical-align:top"><table role="presentation" width="100%"><tr><td style="padding:10px;font:14px Arial,sans-serif;text-align:center"><img src="https://placehold.co/240x240/eee/333?text=Product+B" width="240" alt="Product B" style="width:100%;max-width:240px;height:auto;margin:auto"><p>Product B<br><b>$39</b></p></td></tr></table></div><!--[if mso]></td></tr></table><![endif]--></td></tr>
+`+foot;
+T["3. Transactional (Order receipt)"]=head("Order Confirmation")+hero("Thanks for your order!","Order #10482 is confirmed and will ship in 2 business days.","")+`<tr><td class="pad" style="padding:10px 40px 30px"><table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="font:14px Arial,sans-serif;color:#333;border-top:1px solid #ddd"><tr><td>Widget x2</td><td align="right">$40.00</td></tr><tr><td>Shipping</td><td align="right">$5.00</td></tr><tr><td style="border-top:1px solid #ddd"><b>Total</b></td><td align="right" style="border-top:1px solid #ddd"><b>$45.00</b></td></tr></table><p style="text-align:center;margin-top:20px">`+btn("Track Order","https://example.com/track","#1a9b5a")+`</p></td></tr>
+`+foot;
+T["4. Welcome / Onboarding"]=head("Welcome")+img(600,220,"Welcome")+hero("Welcome aboard!","Here are three quick steps to get started.","Get Started")+`<tr><td class="pad" style="padding:10px 40px 30px;font:15px/22px Arial,sans-serif;color:#444"><table role="presentation" width="100%"><tr><td width="40" valign="top" style="font:bold 24px Arial;color:#2b7de9">1</td><td style="padding-bottom:14px">Complete your profile</td></tr><tr><td valign="top" style="font:bold 24px Arial;color:#2b7de9">2</td><td style="padding-bottom:14px">Connect your tools</td></tr><tr><td valign="top" style="font:bold 24px Arial;color:#2b7de9">3</td><td>Send your first campaign</td></tr></table></td></tr>
+`+foot;
+
+const C={
+"Bulletproof button (VML)":{d:"Outlook-safe rounded button",h:btn("Click Me","https://example.com","#2b7de9")},
+"Ghost / outline button":{d:"Border button, no VML needed",h:`<table role="presentation" align="center"><tr><td style="border:2px solid #2b7de9;border-radius:4px"><a href="https://example.com" style="display:block;padding:11px 26px;font:bold 15px Arial;color:#2b7de9;text-decoration:none">Learn More</a></td></tr></table>`},
+"Hover button (progressive)":{d:"Hover color shift, Apple Mail/Gmail",h:`<style>.hbtn:hover{background:#c0392b!important}</style><table role="presentation" align="center"><tr><td><a class="hbtn" href="https://example.com" style="display:inline-block;padding:13px 28px;background:#e74c3c;color:#fff;font:bold 16px Arial;text-decoration:none;border-radius:4px">Hover Me</a></td></tr></table>`},
+"Image carousel (radio hack)":{d:"Kinetic CSS carousel; falls back to slide 1",h:`<tr><td align="center"><style>
+.cr input{display:none}.cr .sl{display:none}.cr input:checked+.sl{display:block}
+.cr label{display:inline-block;width:12px;height:12px;border-radius:50%;background:#bbb;margin:6px 3px;cursor:pointer}</style>
+<div class="cr" style="text-align:center">
+<!--[if !mso]><!--><input type="radio" name="c" id="c1" checked><div class="sl"><img src="https://placehold.co/600x300/2b7de9/fff?text=Slide+1" width="600" alt="Slide 1" style="width:100%;height:auto"></div>
+<input type="radio" name="c" id="c2"><div class="sl"><img src="https://placehold.co/600x300/e74c3c/fff?text=Slide+2" width="600" alt="Slide 2" style="width:100%;height:auto"></div>
+<input type="radio" name="c" id="c3"><div class="sl"><img src="https://placehold.co/600x300/1a9b5a/fff?text=Slide+3" width="600" alt="Slide 3" style="width:100%;height:auto"></div>
+<label for="c1"></label><label for="c2"></label><label for="c3"></label><!--<![endif]-->
+<!--[if mso]><img src="https://placehold.co/600x300/2b7de9/fff?text=Slide+1" width="600" alt="Slide 1"><![endif]-->
+</div></td></tr>
+`},
+"Accordion (checkbox hack)":{d:"Expand/collapse FAQ",h:`<tr><td style="padding:10px 40px;font:15px Arial"><style>.ac input{display:none}.ac .bd{display:none;padding:8px 0}.ac input:checked~.bd{display:block}.ac label{display:block;font-weight:bold;cursor:pointer;padding:8px 0;border-bottom:1px solid #ddd}</style><div class="ac"><input type="checkbox" id="a1"><label for="a1">+ What is your return policy?</label><div class="bd">30 days, no questions asked.</div></div></td></tr>
+`},
+"Hero banner":{d:"Headline + copy + CTA",h:hero("Headline here","Supporting copy goes here.","Call to Action")},
+"Two-column (stacks mobile)":{d:"Ghost-table hybrid columns",h:`<tr><td style="padding:10px 20px"><!--[if mso]><table role="presentation" width="560"><tr><td width="280" valign="top"><![endif]--><div class="stack" style="display:inline-block;width:100%;max-width:280px;vertical-align:top"><p style="padding:10px;font:14px Arial">Left column</p></div><!--[if mso]></td><td width="280" valign="top"><![endif]--><div class="stack" style="display:inline-block;width:100%;max-width:280px;vertical-align:top"><p style="padding:10px;font:14px Arial">Right column</p></div><!--[if mso]></td></tr></table><![endif]--></td></tr>
+`},
+"Three-column icons":{d:"Feature row",h:`<tr><td style="padding:10px 20px"><table role="presentation" width="100%"><tr><td class="stack" width="33%" align="center" style="padding:10px;font:14px Arial"><img src="https://placehold.co/64" width="64" alt="">Fast</td><td class="stack" width="33%" align="center" style="padding:10px;font:14px Arial"><img src="https://placehold.co/64" width="64" alt="">Secure</td><td class="stack" width="33%" align="center" style="padding:10px;font:14px Arial"><img src="https://placehold.co/64" width="64" alt="">Simple</td></tr></table></td></tr>
+`},
+"Full-width image":{d:"Fluid image",h:img(600,300,"Image")},
+"Spacer":{d:"Safe vertical space",h:`<tr><td height="30" style="font-size:30px;line-height:30px;mso-line-height-rule:exactly">&nbsp;</td></tr>
+`},
+"Divider":{d:"Horizontal rule",h:`<tr><td style="padding:10px 40px"><table role="presentation" width="100%"><tr><td style="border-top:1px solid #ddd;font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>
+`},
+"Social icons":{d:"Text-link social row",h:`<tr><td align="center" style="padding:16px;font:13px Arial"><a href="#" style="color:#2b7de9;margin:0 8px">Facebook</a><a href="#" style="color:#2b7de9;margin:0 8px">Instagram</a><a href="#" style="color:#2b7de9;margin:0 8px">LinkedIn</a></td></tr>
+`},
+"Countdown (animated GIF slot)":{d:"Placeholder for live-timer image",h:`<tr><td align="center" style="padding:10px"><img src="https://placehold.co/500x100/222/fff?text=Countdown+GIF" width="500" alt="Offer ends soon" style="width:100%;max-width:500px;height:auto"></td></tr>
+`},
+"Video w/ fallback":{d:"HTML5 video, image fallback",h:`<tr><td align="center"><video width="600" poster="https://placehold.co/600x340/000/fff?text=Play" controls style="width:100%;max-width:600px"><source src="https://example.com/video.mp4" type="video/mp4"><a href="https://example.com"><img src="https://placehold.co/600x340/000/fff?text=Play" width="600" alt="Watch video" style="width:100%;height:auto"></a></video></td></tr>
+`}};
+const S={
+"Outlook-only conditional":["Content for Outlook desktop only","<!--[if mso]>\nOutlook only\n<![endif]-->"],
+"Hide from Outlook":["Non-Outlook clients","<!--[if !mso]><!-->\nNot Outlook\n<!--<![endif]-->"],
+"Outlook 2007-2013 only (gte/lte)":["Version targeting","<!--[if (gte mso 9)|(IE)]>\n...\n<![endif]-->"],
+"Office XML / DPI fix":["Fixes scaling on high-DPI Windows","<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->"],
+"Ghost table wrapper (600)":["Fixed width for Outlook","<!--[if mso]><table role=\"presentation\" width=\"600\" align=\"center\"><tr><td><![endif]-->\n...\n<!--[if mso]></td></tr></table><![endif]-->"],
+"Ghost columns":["Side-by-side in Outlook","<!--[if mso]><table role=\"presentation\"><tr><td width=\"280\" valign=\"top\"><![endif]-->\n<div style=\"display:inline-block;width:100%;max-width:280px\">A</div>\n<!--[if mso]></td><td width=\"280\" valign=\"top\"><![endif]-->\n<div style=\"display:inline-block;width:100%;max-width:280px\">B</div>\n<!--[if mso]></td></tr></table><![endif]-->"],
+"mso-line-height-rule exactly":["Respect line-height","style=\"line-height:24px;mso-line-height-rule:exactly\""],
+"mso-hide all":["Hide in Outlook (e.g. preheader)","style=\"display:none;mso-hide:all\""],
+"Table spacing reset":["Remove Outlook table gaps","table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}"],
+"MSO font fallback":["Force font in Outlook","<!--[if mso]><style>*{font-family:Arial,sans-serif!important}</style><![endif]-->"],
+"MSO padding via table cell":["Padding on td, not a/div","<td style=\"padding:20px\">...</td>"],
+"VML background image":["Outlook background image","<td background=\"https://placehold.co/600x300\" bgcolor=\"#333333\" width=\"600\" valign=\"top\">\n<!--[if gte mso 9]><v:rect xmlns:v=\"urn:schemas-microsoft-com:vml\" fill=\"true\" stroke=\"false\" style=\"width:600px;height:300px\"><v:fill type=\"tile\" src=\"https://placehold.co/600x300\" color=\"#333333\"/><v:textbox inset=\"0,0,0,0\"><![endif]-->\n<div>Content</div>\n<!--[if gte mso 9]></v:textbox></v:rect><![endif]-->\n</td>"],
+"Outlook.com / Office 365 hook":["Target Outlook.com web","[class~=\"x_cls\"]{...}\n/* Outlook.com prefixes classes with x_ */"],
+"Word-wrap / break fix":["Prevent odd wrapping","td{word-break:break-word;mso-line-break-override:none}"],
+"Dark mode MSO attribute":["Outlook dark mode hint","[data-ogsc] .dm-t{color:#eee!important}\n[data-ogsb] .dm-bg{background:#121212!important}"],
+"Image: display block + ICC":["Remove image gaps","img{display:block;border:0;outline:none;-ms-interpolation-mode:bicubic}"],
+"Gmail clipping guard":["Hidden trailing text to avoid clipping bugs","<div style=\"display:none;white-space:nowrap;font:15px courier;line-height:0\">&nbsp; &nbsp; &nbsp;</div>"]
+};
+let mode="c",userCaret=false;
+const TABS={t1:"c",t2:"s"};
+
+/* ---------- Mobile view switching ---------- */
+const main=$("main"),side=$("side"),pv=$("pv");
+function setView(v){main.dataset.view=v;
+ $("mnS").classList.toggle("on",v=="side");$("mnC").classList.toggle("on",v=="code");$("mnP").classList.toggle("on",v=="prev");
+ if(v=="code")requestAnimationFrame(()=>{numberLines();$("ln").scrollTop=code.scrollTop})}
+$("mnS").onclick=()=>setView("side");$("mnC").onclick=()=>setView("code");$("mnP").onclick=()=>setView("prev");
+code.addEventListener("focus",()=>userCaret=true);
+code.addEventListener("pointerdown",()=>userCaret=true);
+
+/* ---------- Undo / redo (own history, so programmatic edits are covered) ---------- */
+const undoS=[],redoS=[];let lastKey="",lastT=0;
+function snap(){const top=undoS[undoS.length-1];
+ if(top&&top.v===code.value)return;
+ undoS.push({v:code.value,s:code.selectionStart,e:code.selectionEnd});
+ if(undoS.length>300)undoS.shift();
+ redoS.length=0;btnState()}
+function setState(st){code.value=st.v;code.selectionStart=st.s;code.selectionEnd=st.e;upd();if(!isMobile())code.focus()}
+function cur(){return {v:code.value,s:code.selectionStart,e:code.selectionEnd}}
+function undo(){while(undoS.length&&undoS[undoS.length-1].v===code.value)undoS.pop();
+ if(!undoS.length){flash("Nothing to undo");btnState();return}
+ redoS.push(cur());setState(undoS.pop());lastKey="";btnState();flash("Undo ("+undoS.length+" left)")}
+function redo(){while(redoS.length&&redoS[redoS.length-1].v===code.value)redoS.pop();
+ if(!redoS.length){flash("Nothing to redo");btnState();return}
+ undoS.push(cur());setState(redoS.pop());lastKey="";btnState();flash("Redo ("+redoS.length+" left)")}
+function btnState(){const a=undoS.length?1:.5,b=redoS.length?1:.5;$("bUndo").style.opacity=a;$("mUndo").style.opacity=a;$("bRedo").style.opacity=b;$("mRedo").style.opacity=b}
+$("bUndo").onclick=$("mUndo").onclick=undo;$("bRedo").onclick=$("mRedo").onclick=redo;
+code.addEventListener("beforeinput",e=>{
+ if(e.inputType=="historyUndo"){e.preventDefault();undo();return}
+ if(e.inputType=="historyRedo"){e.preventDefault();redo();return}
+ const now=Date.now(),k=e.inputType;
+ if(!(k==lastKey&&now-lastT<700&&/^(insertText|deleteContentBackward|deleteContentForward)$/.test(k)))snap();
+ lastKey=k;lastT=now});
+function undoKeys(e){const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+ if(mod&&!e.altKey&&k=="z"){e.preventDefault();e.shiftKey?redo():undo();return true}
+ if(e.ctrlKey&&!e.metaKey&&k=="y"){e.preventDefault();redo();return true}
+ return false}
+document.addEventListener("keydown",e=>{const t=e.target;
+ if(t===code)return;
+ if(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA"||t.tagName=="SELECT"))return;
+ undoKeys(e)});
+
+/* ---------- Component / snippet list ---------- */
+function render(){const L=$("list");L.innerHTML="";const q=$("q").value.toLowerCase();const src=mode=="c"?C:S;
+Object.keys(src).filter(k=>k.toLowerCase().includes(q)).forEach(k=>{const el=document.createElement("div");el.className="item";el.draggable=!isMobile();
+const desc=mode=="c"?src[k].d:src[k][0];el.appendChild(document.createTextNode(k));const sm=document.createElement("small");sm.textContent=desc;el.appendChild(sm);
+const snip=mode=="c"?src[k].h:src[k][1];
+el.ondragstart=e=>{e.dataTransfer.setData("text/plain",snip);e.dataTransfer.effectAllowed="copy";setTimeout(()=>document.body.classList.add("pdrag"),0)};
+el.onclick=()=>{
+ if(isMobile()&&!userCaret){insAtDrop(snip,mode=="c");flash("Added above the footer. Open Code or Preview to see it.")}
+ else{ins(snip,code.selectionStart);if(isMobile())flash("Added at your cursor.")}};
+L.appendChild(el)})}
+document.addEventListener("dragend",()=>document.body.classList.remove("pdrag"));
+document.addEventListener("drop",()=>document.body.classList.remove("pdrag"));
+function ins(s,pos){snap();const v=code.value;code.value=v.slice(0,pos)+s+v.slice(pos);if(!isMobile())code.focus();code.selectionStart=code.selectionEnd=pos+s.length;lastKey="";upd()}
+function dropPos(){const v=code.value,i=v.indexOf("<!-- DROP -->");let p=i>=0?i:v.lastIndexOf("</table>");return p<0?v.length:p}
+function insAtDrop(s,wrapRow){if(wrapRow&&!/^\s*(<tr|<style|<!--)/.test(s))s='<tr><td align="center">'+s+'</td></tr>\n';else if(!s.endsWith("\n"))s+="\n";ins(s,dropPos())}
+function insPrev(s){insAtDrop(s,true)}
+Object.keys(TABS).forEach(id=>$(id).onclick=()=>{mode=TABS[id];Object.keys(TABS).forEach(x=>$(x).className=x==id?"on":"");render()});
+$("q").oninput=render;
+
+/* ---------- Resizable / collapsible panes (desktop) ---------- */
+const DEF={sw:260,pw:null,sc:false,pc:false};
+let L=Object.assign({},DEF);
+try{L=Object.assign(L,JSON.parse(localStorage.getItem("ef1layout")||"{}"))}catch(e){}
+const MIN_ED=240,MIN_SIDE=170,MIN_PV=220;
+function applyLayout(){
+ if(isMobile())return;
+ const total=main.clientWidth;
+ if(L.pw==null)L.pw=Math.round((total-L.sw)*0.45);
+ let sw=Math.max(MIN_SIDE,L.sw),pw=Math.max(MIN_PV,L.pw);
+ const sideW=L.sc?0:sw+7,pvW=L.pc?0:pw+7;
+ if(total-sideW-pvW<MIN_ED){
+  const over=MIN_ED-(total-sideW-pvW);
+  if(!L.pc)pw=Math.max(MIN_PV,pw-over);
+  if(total-(L.sc?0:sw+7)-(L.pc?0:pw+7)<MIN_ED&&!L.sc)sw=Math.max(MIN_SIDE,sw-(MIN_ED-(total-(L.sc?0:sw+7)-(L.pc?0:pw+7))))}
+ side.style.width=sw+"px";pv.style.width=pw+"px";
+ side.classList.toggle("col",L.sc);pv.classList.toggle("col",L.pc);
+ $("bSide").classList.toggle("act",!L.sc);$("bPrev").classList.toggle("act",!L.pc);
+ $("bFocus").classList.toggle("act",L.sc&&L.pc);
+ localStorage.setItem("ef1layout",JSON.stringify(L))}
+function dragSplit(el,fn){
+ el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add("on");document.body.classList.add("dragging")});
+ el.addEventListener("pointermove",e=>{if(!el.hasPointerCapture(e.pointerId))return;fn(e);applyLayout()});
+ const end=e=>{el.classList.remove("on");document.body.classList.remove("dragging")};
+ el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)}
+dragSplit($("s1"),e=>{const x=e.clientX-main.getBoundingClientRect().left;
+ if(x<110)L.sc=true;else{L.sc=false;L.sw=Math.min(x,Math.max(MIN_SIDE,main.clientWidth-MIN_ED-(L.pc?0:L.pw+7)-7))}});
+dragSplit($("s2"),e=>{const r=main.getBoundingClientRect(),w=r.right-e.clientX-7;
+ if(w<110)L.pc=true;else{L.pc=false;L.pw=Math.min(w,Math.max(MIN_PV,main.clientWidth-MIN_ED-(L.sc?0:L.sw+7)-7))}});
+$("s1").ondblclick=()=>{L.sc=!L.sc;applyLayout()};
+$("s2").ondblclick=()=>{L.pc=!L.pc;applyLayout()};
+$("bSide").onclick=()=>{L.sc=!L.sc;applyLayout()};
+$("bPrev").onclick=()=>{L.pc=!L.pc;applyLayout()};
+function focusToggle(){const both=L.sc&&L.pc;L.sc=!both;L.pc=!both;applyLayout()}
+$("bFocus").onclick=focusToggle;
+$("bReset").onclick=()=>{L=Object.assign({},DEF);applyLayout();flash("Layout reset")};
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key=="\\"){e.preventDefault();focusToggle()}
+ if(e.altKey&&(e.key.toLowerCase()=="z"||e.code=="KeyZ")){e.preventDefault();setWrap(!wrap)}});
+window.addEventListener("resize",applyLayout);
+const onBreak=()=>{render();applyLayout();numberLines()};
+if(mq.addEventListener)mq.addEventListener("change",onBreak);else if(mq.addListener)mq.addListener(onBreak);
+
+/* ---------- Word wrap + line numbers ---------- */
+let wrap=false,LH=null;
+function numberLines(){
+ const lines=code.value.split("\n"),ln=$("ln");
+ if(!wrap){LH=null;ln.textContent=lines.map((_,i)=>i+1).join("\n");return}
+ const mir=$("mirror");mir.style.width=code.clientWidth+"px";mir.textContent="";
+ const frag=document.createDocumentFragment();
+ lines.forEach(l=>{const d=document.createElement("div");d.textContent=l||" ";frag.appendChild(d)});
+ mir.appendChild(frag);
+ const base=lhPx();
+ LH=Array.from(mir.children).map(d=>d.offsetHeight||base);
+ ln.innerHTML=LH.map((h,i)=>'<div style="height:'+h+'px">'+(i+1)+'</div>').join("")}
+function lineAtY(y){if(!LH)return Math.max(0,Math.floor(y/lhPx()));let acc=0;for(let i=0;i<LH.length;i++){if(y<acc+LH[i])return i;acc+=LH[i]}return LH.length}
+function setWrap(on,quiet,persist=true){wrap=on;code.classList.toggle("wrap",on);code.wrap=on?"soft":"off";
+ $("ln").classList.toggle("w",on);$("bWrap").classList.toggle("act",on);$("mWrap").classList.toggle("act",on);
+ if(persist)localStorage.setItem("ef1wrap",on?"1":"0");numberLines();$("ln").scrollTop=code.scrollTop;if(!quiet)flash("Word wrap "+(on?"on":"off"))}
+$("bWrap").onclick=$("mWrap").onclick=()=>setWrap(!wrap);
+let rafId=0;
+if(window.ResizeObserver)new ResizeObserver(()=>{if(!wrap)return;cancelAnimationFrame(rafId);rafId=requestAnimationFrame(()=>{numberLines();$("ln").scrollTop=code.scrollTop})}).observe(code);
+
+/* ---------- BBEdit-style formatter ---------- */
+const unit=()=>{const v=$("ind").value;return v=="t"?"\t":" ".repeat(+v)};
+const INLINE=new Set("a b i u em strong span img br font small sup sub label abbr code center s strike big".split(" "));
+const VOID=new Set("meta link hr input source col area base wbr".split(" "));
+function fmtCSS(css,u,d){const out=[];let cur="",dep=d,par=0;const pad=()=>u.repeat(dep);
+for(const ch of css){
+ if(ch=="(")par++;if(ch==")")par--;
+ if(ch=="{"&&!par){out.push(pad()+cur.trim().replace(/\s+/g," ")+" {");cur="";dep++}
+ else if(ch==";"&&!par){if(cur.trim())out.push(pad()+cur.trim().replace(/\s*:\s*/,": ")+";");cur=""}
+ else if(ch=="}"&&!par){if(cur.trim())out.push(pad()+cur.trim().replace(/\s*:\s*/,": ")+";");cur="";dep=Math.max(d,dep-1);out.push(pad()+"}")}
+ else cur+=ch}
+if(cur.trim())out.push(pad()+cur.trim());return out}
+function fmtMarkup(src,u){
+const re=/<!--[\s\S]*?-->|<(style|script)\b[\s\S]*?<\/\1>|<![^>]*>|<\/?[a-zA-Z][^>]*>|[^<]+|</g;
+const toks=src.match(re)||[];const out=[];let d=0,buf="";
+const ind=()=>u.repeat(d);
+const flush=()=>{const t=buf.replace(/\s+/g," ").trim();if(t)out.push(ind()+t);buf=""};
+for(const t of toks){
+ if(t.startsWith("<!--")){flush();t.split("\n").forEach(l=>{if(l.trim())out.push(ind()+l.trim())})}
+ else if(/^<(style|script)\b/i.test(t)){flush();const m=t.match(/^(<[^>]+>)([\s\S]*?)(<\/[^>]+>)$/);
+  out.push(ind()+m[1]);
+  if(/^<\x73cript/i.test(t))m[2].split("\n").forEach(l=>{if(l.trim())out.push(ind()+u+l.trim())});
+  else fmtCSS(m[2],u,d+1).forEach(l=>out.push(l));
+  out.push(ind()+m[3])}
+ else if(/^<!/.test(t)){flush();out.push(t.trim())}
+ else if(t[0]=="<"&&t.length>1&&/^<\/?[a-zA-Z]/.test(t)){
+  const name=t.match(/^<\/?([a-zA-Z0-9-]+)/)[1].toLowerCase(),closing=t[1]=="/",self=/\/>$/.test(t)||VOID.has(name);
+  if(INLINE.has(name)){buf+=t}
+  else{flush();
+   if(closing){d=Math.max(0,d-1);out.push(ind()+t)}
+   else if(self)out.push(ind()+t)
+   else{out.push(ind()+t);d++}}}
+ else buf+=t}
+flush();
+const res=[];
+for(let i=0;i<out.length;i++){
+ const a=out[i].trim(),m=a.match(/^<([a-zA-Z0-9-]+)(\s[^>]*)?>$/);
+ if(m&&!VOID.has(m[1].toLowerCase())&&!/\/>$/.test(a)){
+  const n1=(out[i+1]||"").trim(),n2=(out[i+2]||"").trim(),cl="</"+m[1]+">";
+  if(n1.toLowerCase()==cl.toLowerCase()){res.push(out[i]+n1);i++;continue}
+  if(n2.toLowerCase()==cl.toLowerCase()&&!n1.startsWith("<!--")&&(!/^<(\/|[a-z0-9-]+[^>]*>$)/i.test(n1)||/^<(a|b|i|u|em|strong|span|img|br|font)\b/i.test(n1))){
+   const j=out[i]+n1+n2;if(j.trim().length<130){res.push(j);i+=2;continue}}}
+ res.push(out[i])}
+return res.join("\n")}
+function fmt(){snap();code.value=fmtMarkup(code.value,unit());lastKey="";upd();flash("Formatted"+(isMobile()?" (tap ↶ to undo)":" (Ctrl/⌘+Z to undo)"))}
+$("fmt").onclick=$("mFmt").onclick=fmt;
+
+/* ---------- Editor behavior ---------- */
+function lineBounds(){const v=code.value;const s=v.lastIndexOf("\n",code.selectionStart-1)+1;let e=v.indexOf("\n",code.selectionEnd);if(e<0)e=v.length;return[s,e]}
+function doTab(shift,forceBlock){const u=unit();
+ const multi=code.value.slice(code.selectionStart,code.selectionEnd).includes("\n");
+ if(multi||shift||forceBlock){snap();const [s,en]=lineBounds();const blk=code.value.slice(s,en).split("\n");
+  const nb=blk.map(l=>shift?(l.startsWith(u)?l.slice(u.length):l.replace(/^ {1,4}/,"")):u+l).join("\n");
+  code.value=code.value.slice(0,s)+nb+code.value.slice(en);code.selectionStart=s;code.selectionEnd=s+nb.length;lastKey="";upd()}
+ else ins(u,code.selectionStart)}
+$("mTab").onclick=()=>doTab(false,true);$("mOut").onclick=()=>doTab(true);
+code.onkeydown=e=>{
+ if(undoKeys(e))return;
+ if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()=="f"){e.preventDefault();fmt();return}
+ const u=unit();
+ if(e.key=="Tab"){e.preventDefault();doTab(e.shiftKey);return}
+ if(e.key=="Enter"&&!e.metaKey&&!e.ctrlKey){e.preventDefault();
+  const v=code.value,p=code.selectionStart,ls=v.lastIndexOf("\n",p-1)+1,line=v.slice(ls,p),base=line.match(/^\s*/)[0];
+  const extra=/(\{|<(table|tr|td|div|ul|ol|tbody|thead|body|head|html)(\s[^>]*)?>)\s*$/i.test(line)&&!/<\/[^>]+>\s*$/.test(line)?u:"";
+  ins("\n"+base+extra,p)}};
+
+/* ---------- Preview ---------- */
+function upd(){numberLines();
+fr.srcdoc=code.value;$("bytes").textContent=(new Blob([code.value]).size/1024).toFixed(1)+" KB (Gmail clips at ~102 KB)";
+localStorage.setItem("ef1",code.value)}
+let tm;code.oninput=()=>{clearTimeout(tm);tm=setTimeout(upd,250);if(wrap)numberLines()};
+code.onscroll=()=>$("ln").scrollTop=code.scrollTop;
+code.onkeyup=code.onclick=()=>{const b=code.value.slice(0,code.selectionStart).split("\n");$("pos").textContent="Ln "+b.length+", Col "+(b[b.length-1].length+1)};
+code.ondragover=e=>{e.preventDefault();code.classList.add("drag")};code.ondragleave=()=>code.classList.remove("drag");
+code.ondrop=e=>{e.preventDefault();code.classList.remove("drag");const s=e.dataTransfer.getData("text/plain");
+const y=e.clientY-code.getBoundingClientRect().top+code.scrollTop-8,line=lineAtY(y);
+const lines=code.value.split("\n");const pos=Math.min(code.value.length,lines.slice(0,Math.min(line,lines.length)).join("\n").length+(line>0?1:0));ins(s+"\n",pos)};
+pv.addEventListener("dragover",e=>e.preventDefault());
+pv.addEventListener("drop",e=>{e.preventDefault();const s=e.dataTransfer.getData("text/plain");if(s)insPrev(s)});
+document.querySelectorAll("#bar button[data-w]").forEach(b=>b.onclick=()=>fr.style.width=b.dataset.w);
+$("dark").onclick=()=>{fr.style.filter=fr.style.filter?"":"invert(.9) hue-rotate(180deg)"};
+Object.keys(T).forEach(k=>{const o=document.createElement("option");o.textContent=k;$("tpl").appendChild(o)});
+$("load").onclick=()=>{if(confirm("Replace current code with template? (You can undo this.)")){snap();code.value=T[$("tpl").value];lastKey="";upd()}};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(code.value);flash("Copied")}catch(e){code.select();document.execCommand("copy");flash("Copied")}};
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code.value],{type:"text/html"}));a.download="email.html";a.click()};
+$("size").onclick=()=>{const v=code.value;const w=[];if(!/<title>/.test(v))w.push("missing title");if(/<img(?![^>]*alt=)/.test(v))w.push("img without alt");if(!/role="presentation"/.test(v))w.push("tables lack role=presentation");if(v.length>102400)w.push("over Gmail 102KB clip limit");if(!/viewport/.test(v))w.push("no viewport meta");flash(w.length?"Issues: "+w.join("; "):"Looks good")};
+function flash(t){$("msg").textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$("msg").textContent="",5000)}
+code.value=localStorage.getItem("ef1")||T[Object.keys(T)[0]];render();applyLayout();
+const sw=localStorage.getItem("ef1wrap");
+if(sw=="1")setWrap(true,true,false);else if(sw===null&&isMobile())setWrap(true,true,false);
+btnState();upd();
+</script></body></html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Email-Forge V1 – User Guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:16px/1.6 system-ui,Arial,sans-serif;color:#222;margin:0;display:flex}
+nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:240px;background:#14151a;color:#ccc;padding:20px;box-sizing:border-box;flex-shrink:0}
+nav h2{color:#7cc4ff;font-size:16px;margin-top:0}nav a{display:block;color:#ccc;text-decoration:none;padding:3px 0;font-size:14px}nav a:hover{color:#fff}
+main{max-width:820px;padding:30px 40px;min-width:0}h1{margin-top:0}h2{border-bottom:2px solid #e3e6ee;padding-bottom:4px;margin-top:38px}h3{margin-top:22px}
+code,kbd{background:#f0f2f7;padding:1px 5px;border-radius:3px;font-size:14px}kbd{border:1px solid #ccd;box-shadow:0 1px #bbb}
+pre{background:#14151a;color:#d8e1ff;padding:12px;border-radius:6px;overflow:auto;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #d5d9e4;padding:6px 10px;text-align:left;vertical-align:top}th{background:#eef1f8}
+.tw{overflow-x:auto}
+.warn{background:#fff6e0;border-left:4px solid #e8a400;padding:8px 14px;margin:14px 0}
+@media(max-width:800px){nav{display:none}main{padding:16px;font-size:15px}table{font-size:14px}th,td{padding:5px 7px}}@media print{nav{display:none}}
+</style></head><body>
+<nav><h2>Email-Forge V1</h2><a href="#overview">1. Overview</a><a href="#start">2. Quick start</a><a href="#tour">3. Screen tour</a><a href="#mobile">4. Phones &amp; tablets</a><a href="#panes">5. Resizing panes</a><a href="#templates">6. Templates</a><a href="#components">7. Components</a><a href="#mso">8. MSO snippets</a><a href="#format">9. Editing tools</a><a href="#undo">10. Undo &amp; redo</a><a href="#preview">11. Preview</a><a href="#output">12. Save &amp; export</a><a href="#shortcuts">13. Shortcuts</a><a href="#limits">14. Limits &amp; fixes</a><a href="#glossary">15. Glossary</a></nav>
+<main>
+<h1>Email-Forge V1 – User Guide</h1>
+<p>Email-Forge is a browser-based editor for building responsive HTML emails. It has a code editor with a BBEdit-style formatter, word wrap, and undo/redo, a live preview, four starter templates, drag-and-drop components, a library of Outlook (MSO) snippets, resizable panes on desktop, and a touch-friendly layout for phones and tablets.</p>
+
+<h2 id="overview">1. Overview</h2>
+<ul><li>Runs in your browser from a single file. No server, install or internet connection needed (sample images load from placehold.co and need internet).</li>
+<li>Works on desktop, tablet and phone browsers. The layout switches automatically based on screen width (section 4).</li>
+<li>Your code, pane layout and word-wrap setting autosave in the browser's localStorage.</li>
+<li>Keep <code>email-forge_V1.html</code> and <code>email-forge_V1_help.html</code> in the same folder so the <b>? Help</b> button works.</li></ul>
+<div class="warn"><b>Using it on a phone:</b> a phone can't open a file from a folder the same way a computer can. Put both files on the same web address (for example a site you control, or a file-hosting service that serves HTML pages), or open the file from your phone's file manager in a browser that allows local files. If the Help button doesn't open, the two files aren't in the same place.</div>
+
+<h2 id="start">2. Quick start</h2>
+<ol><li>Open <code>email-forge_V1.html</code> in Chrome, Edge, Firefox or Safari.</li>
+<li>Choose a <b>Template</b> in the header and click <b>Load</b>, then confirm the replace prompt.</li>
+<li>Edit the code. The preview updates a moment after you stop typing.</li>
+<li>Add components from the sidebar. On desktop, drag them onto the preview; on a phone, tap them.</li>
+<li>Made a mistake? Undo it (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> or the <b>↶</b> button).</li>
+<li>Click <b>Format</b> to tidy the indentation.</li>
+<li>Click <b>Size check</b>, then <b>Download .html</b> or <b>Copy HTML</b>.</li></ol>
+
+<h2 id="tour">3. Screen tour (desktop)</h2>
+<div class="tw"><table><tr><th>Area</th><th>What it does</th></tr>
+<tr><td>Header</td><td>Template menu + Load, Undo, Redo, Format, Indent size, Wrap, Copy HTML, Download, Size check, pane buttons (Sidebar, Preview, Focus code, Reset), Help.</td></tr>
+<tr><td>Left sidebar</td><td>Two tabs: <b>Components</b> and <b>MSO Snippets</b>, with a search box.</td></tr>
+<tr><td>Middle pane</td><td>Code editor with line numbers. The status bar shows cursor line/column and file size.</td></tr>
+<tr><td>Right pane</td><td>Live preview. Buttons set the width (Desktop, 600, 375, 320) and toggle a dark-mode simulation.</td></tr>
+<tr><td>Dividers</td><td>The thin bars with a <code>⋮</code> grip between the three panes. Drag them to resize.</td></tr></table></div>
+
+<h2 id="mobile">4. Phones and tablets</h2>
+<p>When the screen is 800 pixels wide or narrower, Email-Forge switches to a one-pane-at-a-time layout. A tab bar at the bottom of the screen switches between the three panes:</p>
+<div class="tw"><table><tr><th>Tab</th><th>Shows</th></tr>
+<tr><td><b>☰ Insert</b></td><td>The Components and MSO Snippets lists, with search.</td></tr>
+<tr><td><b>✎ Code</b></td><td>The code editor (this is where it opens). A toolbar sits under the editor.</td></tr>
+<tr><td><b>▢ Preview</b></td><td>The live preview, with the width buttons (Desktop, 600, Mobile 375, 320) and Dark mode sim.</td></tr></table></div>
+<h3>The top bar</h3>
+<p>The header becomes a single row you can swipe sideways. It holds Template + Load, Undo, Redo, Format, Indent, Wrap, Copy HTML, Download, Size check and Help. The pane buttons (Sidebar, Preview, Focus code, Reset) and the draggable dividers are hidden because the bottom tabs replace them.</p>
+<h3>The code toolbar</h3>
+<p>Phone keyboards have no Tab key, so a toolbar under the editor gives you the editing tools:</p>
+<div class="tw"><table><tr><th>Button</th><th>Does</th></tr>
+<tr><td>↶ and ↷</td><td>Undo and redo</td></tr>
+<tr><td>⇤</td><td>Outdent the current line, or every selected line</td></tr>
+<tr><td>⇥</td><td>Indent the current line, or every selected line</td></tr>
+<tr><td>Format</td><td>Re-indent the whole document</td></tr>
+<tr><td>↵ Wrap</td><td>Turn word wrap on or off</td></tr></table></div>
+<h3>Adding components by tapping</h3>
+<p>Dragging isn't available on touch screens, so tap an item in the Insert tab:</p>
+<ul><li>If you haven't tapped into the code yet, the item is added just above the footer (at the <code>&lt;!-- DROP --&gt;</code> marker). A message confirms it. Switch to Code or Preview to see it.</li>
+<li>If you have tapped into the code, the item is added at your cursor position.</li>
+<li>Either way, the keyboard does not pop up, and you stay on the Insert tab so you can add several items in a row.</li></ul>
+<h3>Other phone behavior</h3>
+<ul><li><b>Word wrap starts on</b> the first time you open the editor on a phone, because long lines are hard to read sideways. You can turn it off; your choice is remembered.</li>
+<li><b>Text is larger</b> (16 px with taller lines), which also stops iPhones from zooming in every time you tap the editor.</li>
+<li><b>Buttons are larger</b> for touch: at least about 40 px tall, with 52 px tabs at the bottom.</li>
+<li><b>Messages</b> (such as "Formatted" or "Undo") appear as a bar just above the tabs.</li>
+<li>The page <b>resizes automatically</b> if you rotate the device or resize the window. A wide landscape phone or tablet (wider than 800 px) uses the desktop layout.</li>
+<li>Pane sizes you set on desktop aren't affected by using the phone layout.</li></ul>
+<div class="warn">Editing a full HTML email with a phone keyboard is slow. The phone layout is best for quick fixes, checking the preview at mobile widths, and copying or downloading code. For building from scratch, use a tablet with a keyboard or a computer.</div>
+
+<h2 id="panes">5. Resizing and collapsing panes (desktop)</h2>
+<p>On screens wider than 800 px you can give the code editor more room in four ways:</p>
+<ul><li><b>Drag a divider.</b> Drag the bar between the sidebar and the editor to change the sidebar width. Drag the bar between the editor and the preview to change the preview width. The editor takes whatever space is left.</li>
+<li><b>Drag past the edge to collapse.</b> Dragging a divider almost all the way to the screen edge collapses that pane. Drag the divider back to reopen it.</li>
+<li><b>Double-click a divider</b> to collapse or restore the pane next to it.</li>
+<li><b>Use the header buttons.</b> <b>☰ Sidebar</b> and <b>◫ Preview</b> show or hide each pane. <b>⛶ Focus code</b> hides both so the editor fills the window; click it again to bring them back.</li></ul>
+<p><b>↺ Reset</b> returns to the default layout (sidebar 260 px, preview about 45% of the remaining width). Pane sizes and collapsed states are remembered the next time you open the file.</p>
+<ul><li>The editor never shrinks below about 240 px. If you make the window narrower, the preview shrinks first, then the sidebar.</li>
+<li>While the sidebar is hidden you can't drag components from it, and while the preview is hidden you can't drop onto it. Reopen the pane, or use click-to-insert before collapsing.</li>
+<li>The preview keeps updating while hidden.</li></ul>
+
+<h2 id="templates">6. Templates</h2>
+<p>Pick one from the Template menu and click <b>Load</b>. Loading replaces everything in the editor, but you can undo it.</p>
+<div class="tw"><table><tr><th>Template</th><th>Contents</th></tr>
+<tr><td>1. Newsletter</td><td>Hero with button, featured image, three story blocks.</td></tr>
+<tr><td>2. Promotional / Sale</td><td>Banner, offer hero, two-column product grid that stacks on mobile.</td></tr>
+<tr><td>3. Transactional (Order receipt)</td><td>Thank-you hero, order table, Track Order button.</td></tr>
+<tr><td>4. Welcome / Onboarding</td><td>Welcome image, hero, numbered three-step list.</td></tr></table></div>
+<p>Every template includes the XHTML doctype with VML namespaces, viewport and color-scheme meta tags, the Outlook DPI fix, a hidden preheader, a ghost-table wrapper for Outlook, a mobile media query, and dark-mode classes. They also include a <code>&lt;!-- DROP --&gt;</code> marker above the footer.</p>
+
+<h2 id="components">7. Components</h2>
+<p>Open the <b>Components</b> tab (on a phone, the <b>☰ Insert</b> tab). Ways to use an item:</p>
+<ul><li><b>Desktop: drag onto the preview.</b> Inserts at the <code>&lt;!-- DROP --&gt;</code> marker, just above the footer. If you delete the marker, it goes before the last <code>&lt;/table&gt;</code>.</li>
+<li><b>Desktop: drag onto the editor.</b> Inserts at the line where you release. This works with word wrap on or off.</li>
+<li><b>Click or tap the item.</b> Inserts at the text cursor (or above the footer on a phone if you haven't tapped into the code yet).</li></ul>
+<div class="tw"><table><tr><th>Component</th><th>Notes</th></tr>
+<tr><td>Bulletproof button (VML)</td><td>Rounded button that renders in Outlook via VML.</td></tr>
+<tr><td>Ghost / outline button</td><td>Bordered button, no VML.</td></tr>
+<tr><td>Hover button</td><td>Color change on hover in clients that support it.</td></tr>
+<tr><td>Image carousel</td><td>Radio-button CSS carousel with dots. Outlook shows slide 1 only.</td></tr>
+<tr><td>Accordion</td><td>Checkbox CSS expand/collapse.</td></tr>
+<tr><td>Hero banner</td><td>Headline, copy and button.</td></tr>
+<tr><td>Two-column</td><td>Ghost-table hybrid; stacks on mobile.</td></tr>
+<tr><td>Three-column icons</td><td>Feature row; stacks on mobile.</td></tr>
+<tr><td>Full-width image, Spacer, Divider, Social icons</td><td>Basic building blocks.</td></tr>
+<tr><td>Countdown GIF slot</td><td>Image placeholder for a live-timer GIF.</td></tr>
+<tr><td>Video with fallback</td><td>HTML5 video; falls back to a linked image.</td></tr></table></div>
+<div class="warn">Carousel, accordion, hover and video effects work in clients such as Apple Mail and some webmail. Gmail and Outlook ignore them, so make sure the first slide or fallback content works on its own.</div>
+
+<h2 id="mso">8. MSO snippets</h2>
+<p>Open the <b>MSO Snippets</b> tab. Click or tap to insert, or (on desktop) drag into the editor. Edit the placeholder values afterward.</p>
+<ul><li>Conditionals: Outlook only, hide from Outlook, version targeting (<code>gte mso 9</code>).</li>
+<li>Layout: DPI fix, ghost table wrapper, ghost columns, padding on table cells.</li>
+<li>Text and spacing: <code>mso-line-height-rule</code>, <code>mso-hide:all</code>, table spacing reset, font fallback, word-break fix.</li>
+<li>Backgrounds: VML background image.</li>
+<li>Other: Outlook.com class prefix note, Outlook dark-mode attributes, image reset, Gmail clipping guard.</li></ul>
+
+<h2 id="format">9. Editing tools: format, indent and word wrap</h2>
+<h3>Format button</h3>
+<p>Click <b>Format</b> (desktop shortcut <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>) to re-indent the whole document:</p>
+<ul><li>Each block tag (<code>table</code>, <code>tr</code>, <code>td</code>, <code>div</code>, <code>p</code>, headings, <code>html</code>, <code>head</code>, <code>body</code>) goes on its own line, indented by nesting depth.</li>
+<li>Short cells stay on one line, for example <code>&lt;td&gt;Hello&lt;/td&gt;</code> and <code>&lt;title&gt;Sale&lt;/title&gt;</code>. Empty pairs like <code>&lt;td&gt;&lt;/td&gt;</code> are joined too.</li>
+<li>Inline tags (<code>a</code>, <code>b</code>, <code>span</code>, <code>img</code>, <code>br</code>) stay inside their line of text.</li>
+<li><code>&lt;style&gt;</code> blocks are expanded to one declaration per line, with <code>@media</code> blocks nested.</li>
+<li>Outlook conditional comments (<code>&lt;!--[if mso]&gt;...&lt;![endif]--&gt;</code>) are kept as-is, one per line.</li></ul>
+<pre>&lt;table role="presentation" width="100%"&gt;
+  &lt;tr&gt;
+    &lt;td align="center" style="padding:20px"&gt;Hello &lt;b&gt;there&lt;/b&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+<div class="warn">Format rewrites whitespace across the whole document, and spacing inside <code>&lt;pre&gt;</code> or text where spacing matters will be collapsed. If you don't like the result, undo it to get your original back.</div>
+<h3>Indent setting</h3>
+<p>The <b>Indent</b> menu sets 2 spaces, 4 spaces or Tab. It applies to Format, the Tab key, the ⇥ and ⇤ buttons, and auto-indent.</p>
+<h3>Word wrap</h3>
+<p>Email code often has very long lines (inline styles, VML, conditional comments). Click <b>↵ Wrap</b> (desktop shortcut <kbd>Alt</kbd>+<kbd>Z</kbd>) to wrap long lines to the width of the editor so you can read them without scrolling sideways. Click it again to turn wrap off.</p>
+<ul><li><b>Display only.</b> Wrapping changes how the code looks, not what it contains. No line breaks are added to your HTML, and Copy, Download and Format work on the real lines.</li>
+<li><b>Line numbers stay correct.</b> Each number sits beside the first row of its line, and a wrapped line shows one number with blank space below it. The status bar's "Ln" always refers to the real line.</li>
+<li><b>Works with the panes.</b> When you drag a divider, rotate your device or resize the window, the wrapping and line numbers recalculate.</li>
+<li><b>Remembered.</b> The setting is saved in your browser. It starts off on desktop and on on phones.</li>
+<li><b>Home / End</b> move to the start or end of the visible (wrapped) row in most browsers, not the real line.</li></ul>
+<h3>Typing aids</h3>
+<ul><li><b>Auto-indent:</b> <kbd>Enter</kbd> keeps the current line's indent and adds one level after an opening block tag or <code>{</code>.</li>
+<li><b>Tab:</b> inserts one indent. With several lines selected, every selected line is indented.</li>
+<li><b>Shift+Tab:</b> removes one indent from the current or selected lines.</li></ul>
+
+<h2 id="undo">10. Undo and redo</h2>
+<p>Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> or tap <b>↶</b> to reverse your last step. Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> or tap <b>↷</b> to bring it back. A short message shows how many steps are left.</p>
+<h3>What counts as one step</h3>
+<div class="tw"><table><tr><th>Action</th><th>Undo reverses</th></tr>
+<tr><td>Typing</td><td>A burst of typing. A pause of about 0.7 seconds, or switching between typing and deleting, starts a new step.</td></tr>
+<tr><td>Paste, cut</td><td>One step each.</td></tr>
+<tr><td>Inserting a component or snippet</td><td>The whole insertion.</td></tr>
+<tr><td>Format</td><td>The whole re-indent.</td></tr>
+<tr><td>Load template</td><td>The whole replacement, restoring your previous code.</td></tr>
+<tr><td>Tab / Shift+Tab (or ⇥ ⇤), Enter</td><td>One step each.</td></tr></table></div>
+<h3>Good to know</h3>
+<ul><li>The history holds up to 300 steps. It is cleared when you reload or close the page.</li>
+<li>If you undo and then make a new edit, the redo steps are discarded, as in most editors.</li>
+<li>Undo covers the code only. Pane sizes, word wrap, the indent setting and the preview width buttons are not undone.</li>
+<li>Undo and redo shortcuts work when the cursor is in the editor or when nothing else is focused. In the search box or a menu, Ctrl/⌘+Z behaves normally for that control.</li></ul>
+
+<h2 id="preview">11. Preview</h2>
+<ul><li><b>Desktop</b> fills the pane. <b>600</b>, <b>Mobile 375</b> and <b>320</b> set fixed widths to test the responsive layout. If the pane is narrower than the chosen width, the preview scales down to fit.</li>
+<li><b>Scrolling:</b> you can scroll the preview normally (mouse wheel or swipe) to see long emails. While you are dragging a component from the sidebar, the preview temporarily ignores the mouse so the drop works.</li>
+<li><b>Dark mode sim</b> inverts colors as a rough approximation. It does not run your <code>prefers-color-scheme</code> rules, so also test in real clients.</li>
+<li>Links inside the preview are live. Tapping a link in the preview can navigate the preview frame, so don't click links while editing.</li></ul>
+<div class="warn">The preview uses your browser's engine. It can't reproduce Outlook desktop (Word engine), Gmail's CSS stripping, or each client's dark-mode behavior. Always send tests to real inboxes.</div>
+
+<h2 id="output">12. Save &amp; export</h2>
+<ul><li><b>Autosave:</b> the editor saves to your browser as you type and restores on reload, along with your pane layout and wrap setting. The undo history is not saved.</li>
+<li><b>Copy HTML</b> puts the full code on your clipboard.</li>
+<li><b>Download .html</b> saves <code>email.html</code>. On some phones the download appears in your browser's downloads list.</li>
+<li><b>Size check</b> flags: missing <code>&lt;title&gt;</code>, images without alt, tables without <code>role="presentation"</code>, no viewport meta, and files over about 102 KB (Gmail clips larger messages).</li></ul>
+<div class="warn">Autosave lives in one browser on one device. Clearing browser data or using a private window loses it, and your phone and computer do not share saved work. Download important work.</div>
+
+<h2 id="shortcuts">13. Shortcuts (keyboard)</h2>
+<div class="tw"><table><tr><th>Keys / action</th><th>Result</th></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Redo</td></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Format document</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Z</kbd></td><td>Toggle word wrap</td></tr>
+<tr><td><kbd>Ctrl/⌘</kbd>+<kbd>\</kbd></td><td>Toggle Focus code (desktop)</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Indent / outdent</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>New line with auto-indent</td></tr>
+<tr><td>Double-click a divider (desktop)</td><td>Collapse or restore the neighboring pane</td></tr></table></div>
+
+<h2 id="limits">14. Limits &amp; fixes</h2>
+<div class="tw"><table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>Made a mistake, or Format or Load changed too much</td><td>Undo (Ctrl/⌘+Z or ↶). See section 10.</td></tr>
+<tr><td>On a phone I can't see the sidebar or preview</td><td>Use the tabs at the bottom: Insert, Code, Preview.</td></tr>
+<tr><td>On a phone, a component went somewhere unexpected</td><td>Before you tap into the code, items go above the footer. After that, they go at your cursor. Undo and try again.</td></tr>
+<tr><td>Help button doesn't open</td><td>The help file isn't in the same place as the app file.</td></tr>
+<tr><td>Phone keyboard covers the editor</td><td>Scroll the editor or use the Preview tab; the top bar and bottom tabs stay put.</td></tr>
+<tr><td>Long lines run off the screen</td><td>Turn on word wrap (↵ Wrap).</td></tr>
+<tr><td>Line numbers look off after wrapping</td><td>Rotate or resize slightly, or toggle Wrap off and on, to force a recalculation.</td></tr>
+<tr><td>A pane disappeared (desktop)</td><td>It's collapsed. Click ☰ Sidebar or ◫ Preview, double-click its divider, or press ↺ Reset.</td></tr>
+<tr><td>Can't drag components (desktop)</td><td>The sidebar or preview is collapsed. Reopen it first. On touch screens, tap items instead.</td></tr>
+<tr><td>Dropped component lands in the wrong place</td><td>Keep <code>&lt;!-- DROP --&gt;</code> in the file.</td></tr>
+<tr><td>Images don't show</td><td>Samples come from placehold.co and need internet. Replace with your own hosted URLs.</td></tr>
+<tr><td>Work disappeared</td><td>Browser data was cleared or you used a private window. Download regularly.</td></tr>
+<tr><td>Looks wrong in Outlook</td><td>Use the MSO snippets (ghost tables, VML) and test in real Outlook.</td></tr></table></div>
+<p>Not included in V1: MJML, personalization-language snippets (AMPscript, Liquid, Handlebars), CSS inlining, accessibility reports, saved projects, undo history that survives a reload, drag-and-drop on touch screens.</p>
+
+<h2 id="glossary">15. Glossary</h2>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>MSO</td><td>Microsoft Office rendering engine used by Outlook desktop on Windows.</td></tr>
+<tr><td>VML</td><td>Microsoft vector markup used for Outlook rounded buttons and background images.</td></tr>
+<tr><td>Ghost table</td><td>A table wrapped in Outlook-only conditional comments to give Outlook a fixed layout while other clients use fluid divs.</td></tr>
+<tr><td>Preheader</td><td>Hidden text shown as the inbox preview line.</td></tr>
+<tr><td>Bulletproof button</td><td>A button built from table and link styling (plus VML for Outlook) so it renders without images.</td></tr>
+<tr><td>Gmail clipping</td><td>Gmail truncates messages above about 102 KB of HTML.</td></tr>
+<tr><td>Divider (splitter)</td><td>The draggable bar between two panes on desktop.</td></tr>
+<tr><td>Word wrap</td><td>A display setting that folds long lines onto several rows without changing the text.</td></tr>
+<tr><td>Undo history</td><td>The list of earlier versions of your code that Undo steps back through during this session.</td></tr>
+<tr><td>DROP marker</td><td>The <code>&lt;!-- DROP --&gt;</code> comment above the footer where dropped or tapped components are added.</td></tr></table></div>
+</main></body></html>
