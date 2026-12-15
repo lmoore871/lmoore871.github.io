@@ -101,13 +101,6 @@
    "d": 0
   }
  ],
- "50": [
-  {
-   "id": "XbtL9mOkYx8",
-   "t": "WMAQ Meditations and sign-off (1984)",
-   "d": 0
-  }
- ],
  "3": [
   {
    "id": "1UMV0pJEhFw",
@@ -175,6 +168,105 @@
    "d": 0
   }
  ],
+ "5": [
+  {
+   "id": "S8q-zulEzBQ",
+   "t": "WFLD Eight O'Clock Movie - The Best of Benny Hill, break (1982)",
+   "d": 0
+  },
+  {
+   "id": "suRTOjlkQnE",
+   "t": "WFLD Three Stooges - Punchy Cowpunchers, break #2 (1979)",
+   "d": 0
+  },
+  {
+   "id": "hgVpmjaEdwY",
+   "t": "WFLD Three Stooges - Dunked In The Deep, break #3 (1979)",
+   "d": 0
+  },
+  {
+   "id": "9c0da58LSFE",
+   "t": "WFLD Three Stooges - So Long Mr. Chumps, opening (1979)",
+   "d": 0
+  },
+  {
+   "id": "AQ_oJcCIHks",
+   "t": "WFLD Three Stooges - Dunked In The Deep, ending (1979)",
+   "d": 0
+  },
+  {
+   "id": "m0Vc0ayZRsY",
+   "t": "Sanford and Son - Fred's Christmas spirit clip",
+   "d": 0
+  },
+  {
+   "id": "Bkp6n_9pvds",
+   "t": "Sanford and Son - Christmas episode",
+   "d": 0
+  },
+  {
+   "id": "J4B4EAeCNFA",
+   "t": "Sanford and Son - Fred Meets Redd Foxx",
+   "d": 0
+  },
+  {
+   "id": "6qUJsg2QvSs",
+   "t": "Sanford and Son - Sergeant Gork",
+   "d": 0
+  },
+  {
+   "id": "gDCkxiG1j0E",
+   "t": "Sanford and Son - Coffins for Sale",
+   "d": 0
+  },
+  {
+   "id": "b2SJX6YP948",
+   "t": "Sanford and Son - stolen copper",
+   "d": 0
+  },
+  {
+   "id": "Q6TFfqikc8I",
+   "t": "Sanford and Son - best Fred Sanford moments",
+   "d": 0
+  },
+  {
+   "id": "pEBByXDdItY",
+   "t": "The Redd Foxx Show (1978) - final episode",
+   "d": 0
+  },
+  {
+   "id": "c9WfZYMmRus",
+   "t": "Three's Company - Furley overhears Jack and Chrissy",
+   "d": 0
+  },
+  {
+   "id": "ITKrEGY2Lh8",
+   "t": "Three's Company - Jack moves in with Chrissy and Janet",
+   "d": 0
+  },
+  {
+   "id": "YiE1nN1gPA0",
+   "t": "Three's Company - theme song",
+   "d": 0
+  }
+ ],
+ "7": [
+  {
+   "id": "6zIBI9pyALE",
+   "t": "The Night Stalker (ABC Movie of the Week, 1972) - full movie",
+   "d": 0
+  },
+  {
+   "id": "Y6PyVBUF28I",
+   "t": "Trilogy of Terror (ABC Movie of the Week, 1975) - full movie",
+   "d": 0
+  },
+  {
+   "id": "Vn3Jc71ruOM",
+   "t": "Killdozer (1974 TV movie) - full movie",
+   "d": 0
+  }
+ ],
  "9": [
   {
    "id": "CpkfCbVM8I4",
@@ -184,6 +276,149 @@
   {
    "id": "CXIIk4LRtF4",
    "t": "WGN commercial block (5/23/1988)",
+   "d": 0
+  },
+  {
+   "id": "tD8_PZvi2V8",
+   "t": "WGN Ray Rayner and His Friends (11/5/1979)",
+   "d": 0
+  },
+  {
+   "id": "dlJ2xGgERY0",
+   "t": "WGN Ray Rayner and His Friends - Crosstown Traffic excerpt (5/9/1979)",
+   "d": 0
+  },
+  {
+   "id": "y8uVnkA-j0I",
+   "t": "WGN Boo! Halloween comedy special (10/30/1982)",
+   "d": 0
+  }
+ ],
+ "11": [
+  {
+   "id": "psMMKgvpGfg",
+   "t": "Monty Python - The Spanish Inquisition (official sketch)",
+   "d": 0
+  },
+  {
+   "id": "X7DrAskYaSM",
+   "t": "Monty Python - The Ministry of Silly Walks",
+   "d": 0
+  },
+  {
+   "id": "gZKef431iN8",
+   "t": "Monty Python - Ministry of Silly Walks (HD)",
+   "d": 0
+  },
+  {
+   "id": "4vuW6tQ0218",
+   "t": "Monty Python - Dead Parrot sketch",
+   "d": 0
+  },
+  {
+   "id": "D5Df191WJ3o",
+   "t": "Monty Python - Spanish Inquisition",
+   "d": 0
+  },
+  {
+   "id": "vMwZR193eTE",
+   "t": "Classic Sesame Street - No Joke (1972)",
+   "d": 0
+  },
+  {
+   "id": "PfwK2lqx_1Y",
+   "t": "Sesame Street clips from the 1970s and 80s",
+   "d": 0
+  }
+ ],
+ "32": [
+  {
+   "id": "y754UEvavPw",
+   "t": "WFLD Channel 32 - Benny Hill promo (1980)",
+   "d": 0
+  },
+  {
+   "id": "g4yMWWGjr4w",
+   "t": "WFLD Channel 32 - M*A*S*H & Benny Hill promo (1980)",
+   "d": 0
+  },
+  {
+   "id": "g2siE3Jb4as",
+   "t": "WFLD Channel 32 - The Jack Benny Show, commercial break (1974)",
+   "d": 0
+  },
+  {
+   "id": "wJXcEWP2-TM",
+   "t": "WFLD Afternoon Fun - The Flintstones bumper (1982)",
+   "d": 0
+  },
+  {
+   "id": "DgFtVDstd5o",
+   "t": "WFLD Super Cartoon Sunday - break #2 (1984)",
+   "d": 0
+  },
+  {
+   "id": "C2osh-9-YNI",
+   "t": "WFLD Tom & Jerry bumper with Dr. Don (1981)",
+   "d": 0
+  },
+  {
+   "id": "PK5naqCYkFA",
+   "t": "WFLD Son of Svengoolie - The Incredible Melting Man (1984)",
+   "d": 0
+  },
+  {
+   "id": "dr7TlIwfBds",
+   "t": "WFLD Joker! Joker!! Joker!!! - kids' game show, part 1 (1980)",
+   "d": 0
+  },
+  {
+   "id": "lPL37ErZyVA",
+   "t": "WFLD PM Magazine (10/25/1984)",
+   "d": 0
+  },
+  {
+   "id": "QvmKqTpI6fo",
+   "t": "WFLD Newscene with Kathy McFarland (1981)",
+   "d": 0
+  }
+ ],
+ "44": [
+  {
+   "id": "7LPoPqNMz4s",
+   "t": "The Beatles Cartoon - Episode 39 (16mm print with commercials & bumpers)",
+   "d": 0
+  },
+  {
+   "id": "NsLAGKp03Rk",
+   "t": "WSNS Channel 44 - The Beatles cartoon, part 3 (1982)",
+   "d": 0
+  },
+  {
+   "id": "cxggNZmk73g",
+   "t": "Spectreman - Episode 1: Dr. Gori Targets the Earth (English dub, 1978)",
+   "d": 0
+  },
+  {
+   "id": "PY3aVkIEjjM",
+   "t": "Spectreman - Episode 61: The Terrifying Monster Show (English dub)",
+   "d": 0
+  }
+ ],
+ "50": [
+  {
+   "id": "XbtL9mOkYx8",
+   "t": "WMAQ Meditations and sign-off (1984)",
+   "d": 0
+  },
+  {
+   "id": "djV11Xbc914",
+   "t": "a-ha - Take On Me (1985)",
+   "d": 0
+  },
+  {
+   "id": "xt40KWLlFu0",
+   "t": "MTV's first video: The Buggles - Video Killed the Radio Star (1981)",
    "d": 0
   }
  ]

@@ -1,0 +1,102 @@
+# Windy City TV - all channels (first pass)
+# link | length (blank = auto) | title
+
+[2]
+https://youtu.be/kXC_43lLv6Y | | WLS Eyewitness News 6pm (6/11/1980)
+https://youtu.be/6u1Rm8hKV9o | | WLS Eyewitness News late Sunday (3/9/1980)
+https://youtu.be/_Ft758K8N0U | | WLS Eyewitness News 10pm (10/19/1980)
+https://youtu.be/drhOp9lLCQ4 | | WLS Eyewitness News weekend edition (2/1/1981)
+https://youtu.be/Mc4ZKp-cSP8 | | WLS Eyewitness News 6pm with Floyd Kalber (10/3/1984)
+https://youtu.be/R-edfxL-zVo | | WLS Eyewitness News 10pm (4/21/1987)
+https://youtu.be/xE5XXMYljGw | | WMAQ NewsCenter 5 opening (1979)
+https://youtu.be/CIeI1vf0A2s | | WMAQ NewsCenter 5 at 10pm (9/18/1980)
+https://youtu.be/Sr3guNe8Slw | | WMAQ NewsCenter 5 at 10pm (10/13/1980)
+https://youtu.be/R52aifY7JfY | | WMAQ NewsCenter 5 at 10pm (1/18/1981)
+https://youtu.be/XnXuRoDZ9WU | | WMAQ NewsCenter 5 at 10pm (3/5/1981)
+https://youtu.be/kEATDjMKWWs | | WMAQ News Update with Ron Magers (1985)
+https://youtu.be/saAifOplz4w | | WGN Jack Taylor and NewsNine (2/2/1979)
+https://youtu.be/BMfZ01ietKc | | WGN 10pm News with Jack Taylor, partial (3/6/1980)
+https://youtu.be/Ga-bwsF4Nlg | | WGN Nightbeat news, partial (5/18/1980)
+https://youtu.be/cHNXdscCt6M | | WGN The 9 O'Clock News (11/12/1980)
+https://youtu.be/UnX110fwyVs | | WGN Independent Network News (9/14/1983)
+https://youtu.be/dKnwhokvgxE | | WGN Nine O'Clock News, Max Headroom incident (1987)
+https://youtu.be/5EkP7udMkM0 | | WBBM CBS 2 10pm News (11/22/1987)
+https://youtu.be/_ko04XwvaIk | | WBBM Pirate Report with Bill Kurtis (1987)
+
+[3]
+https://youtu.be/1UMV0pJEhFw | | Marshall Field's - Marshall Field's & Christmas (1980)
+https://youtu.be/8FPwXwQg9DU | | Budweiser with Harry Caray (1983)
+https://youtu.be/Yv03Be4iayg | | Harry Caray raps through Wrigley Field (mid-1980s)
+https://youtu.be/il_2owSabfU | | Cubs apron ad (1984)
+https://youtu.be/J9ldVfIEBLg | | Fergie Jenkins 3000th strikeout promo (1982)
+https://youtu.be/T5_ZwCZsGyw | | WGN Cubs baseball intro (1984)
+https://youtu.be/idwt4TQV2Sw | | Ditka and Butkus Chicago visitor ad (1988)
+https://youtu.be/ZKSNcZ4RF9U | | Wickes Furniture (1982)
+https://youtu.be/wC74nfmaGko | | Nelson Brothers Furniture (1979)
+https://youtu.be/0hLoz1-IxOs | | Video Club of America (1985)
+https://youtu.be/_LPDvPGKEJ4 | | Sav-Mor Construction (1985)
+https://youtu.be/uptryTumU1Q | | ACE Hardware - Easy as ACE (1980)
+https://youtu.be/Mnm0YIAbl3Y | | ACE Hardware - the helpful hardware lady (1986)
+
+[5]
+https://youtu.be/S8q-zulEzBQ | | WFLD Eight O'Clock Movie - The Best of Benny Hill, break (1982)
+https://youtu.be/suRTOjlkQnE | | WFLD Three Stooges - Punchy Cowpunchers, break #2 (1979)
+https://youtu.be/hgVpmjaEdwY | | WFLD Three Stooges - Dunked In The Deep, break #3 (1979)
+https://youtu.be/9c0da58LSFE | | WFLD Three Stooges - So Long Mr. Chumps, opening (1979)
+https://youtu.be/AQ_oJcCIHks | | WFLD Three Stooges - Dunked In The Deep, ending (1979)
+https://youtu.be/m0Vc0ayZRsY | | Sanford and Son - Fred's Christmas spirit clip
+https://youtu.be/Bkp6n_9pvds | | Sanford and Son - Christmas episode
+https://youtu.be/J4B4EAeCNFA | | Sanford and Son - Fred Meets Redd Foxx
+https://youtu.be/6qUJsg2QvSs | | Sanford and Son - Sergeant Gork
+https://youtu.be/gDCkxiG1j0E | | Sanford and Son - Coffins for Sale
+https://youtu.be/b2SJX6YP948 | | Sanford and Son - stolen copper
+https://youtu.be/Q6TFfqikc8I | | Sanford and Son - best Fred Sanford moments
+https://youtu.be/pEBByXDdItY | | The Redd Foxx Show (1978) - final episode
+https://youtu.be/c9WfZYMmRus | | Three's Company - Furley overhears Jack and Chrissy
+https://youtu.be/ITKrEGY2Lh8 | | Three's Company - Jack moves in with Chrissy and Janet
+https://youtu.be/YiE1nN1gPA0 | | Three's Company - theme song
+
+[7]
+https://youtu.be/6zIBI9pyALE | | The Night Stalker (ABC Movie of the Week, 1972) - full movie
+https://youtu.be/Y6PyVBUF28I | | Trilogy of Terror (ABC Movie of the Week, 1975) - full movie
+https://youtu.be/Vn3Jc71ruOM | | Killdozer (1974 TV movie) - full movie
+
+[9]
+https://youtu.be/CpkfCbVM8I4 | | Chicago TV commercials block (1988, part 1)
+https://youtu.be/CXIIk4LRtF4 | | WGN commercial block (5/23/1988)
+https://youtu.be/tD8_PZvi2V8 | | WGN Ray Rayner and His Friends (11/5/1979)
+https://youtu.be/dlJ2xGgERY0 | | WGN Ray Rayner and His Friends - Crosstown Traffic excerpt (5/9/1979)
+https://youtu.be/y8uVnkA-j0I | | WGN Boo! Halloween comedy special (10/30/1982)
+
+[11]
+https://youtu.be/psMMKgvpGfg | | Monty Python - The Spanish Inquisition (official sketch)
+https://youtu.be/X7DrAskYaSM | | Monty Python - The Ministry of Silly Walks
+https://youtu.be/gZKef431iN8 | | Monty Python - Ministry of Silly Walks (HD)
+https://youtu.be/4vuW6tQ0218 | | Monty Python - Dead Parrot sketch
+https://youtu.be/D5Df191WJ3o | | Monty Python - Spanish Inquisition
+https://youtu.be/vMwZR193eTE | | Classic Sesame Street - No Joke (1972)
+https://youtu.be/PfwK2lqx_1Y | | Sesame Street clips from the 1970s and 80s
+
+[32]
+https://youtu.be/y754UEvavPw | | WFLD Channel 32 - Benny Hill promo (1980)
+https://youtu.be/g4yMWWGjr4w | | WFLD Channel 32 - M*A*S*H & Benny Hill promo (1980)
+https://youtu.be/g2siE3Jb4as | | WFLD Channel 32 - The Jack Benny Show, commercial break (1974)
+https://youtu.be/wJXcEWP2-TM | | WFLD Afternoon Fun - The Flintstones bumper (1982)
+https://youtu.be/DgFtVDstd5o | | WFLD Super Cartoon Sunday - break #2 (1984)
+https://youtu.be/C2osh-9-YNI | | WFLD Tom & Jerry bumper with Dr. Don (1981)
+https://youtu.be/PK5naqCYkFA | | WFLD Son of Svengoolie - The Incredible Melting Man (1984)
+https://youtu.be/dr7TlIwfBds | | WFLD Joker! Joker!! Joker!!! - kids' game show, part 1 (1980)
+https://youtu.be/lPL37ErZyVA | | WFLD PM Magazine (10/25/1984)
+https://youtu.be/QvmKqTpI6fo | | WFLD Newscene with Kathy McFarland (1981)
+
+[44]
+https://youtu.be/7LPoPqNMz4s | | The Beatles Cartoon - Episode 39 (16mm print with commercials & bumpers)
+https://youtu.be/NsLAGKp03Rk | | WSNS Channel 44 - The Beatles cartoon, part 3 (1982)
+https://youtu.be/cxggNZmk73g | | Spectreman - Episode 1: Dr. Gori Targets the Earth (English dub, 1978)
+https://youtu.be/PY3aVkIEjjM | | Spectreman - Episode 61: The Terrifying Monster Show (English dub)
+
+[50]
+https://youtu.be/XbtL9mOkYx8 | | WMAQ Meditations and sign-off (1984)
+https://youtu.be/djV11Xbc914 | | a-ha - Take On Me (1985)
+https://youtu.be/xt40KWLlFu0 | | MTV's first video: The Buggles - Video Killed the Radio Star (1981)
+
