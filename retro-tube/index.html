@@ -279,7 +279,7 @@ setInterval(()=>{tick();if($("guide").classList.contains("open"))drawGuide()},10
 if(!ADMIN)$("ed").style.display="none";
 $("msg").innerHTML="Windy City TV";drawGuide();drawEditor();
 $("bpub").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,1)],{type:"application/json"}));a.download="lineup.json";a.click();$("bmsg").textContent="Downloaded lineup.json. Upload it to your site next to index.html."}catch(e){$("bmsg").textContent="Couldn't download the file."}};
-fetch("lineup.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{if(!ADMIN||!Object.keys(L).length)L=j||{};drawGuide();drawEditor();tick();if(ADMIN)fillLens()}).catch(()=>{});
+fetch("lineup.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{j=j||{};if(!ADMIN)L=j;else{if(/[?&]reset\b/.test(location.search))L={};let add=0;for(const c in j){const cur=L[c]=L[c]||[],have=new Set(cur.map(p=>p.id));(j[c]||[]).forEach(p=>{if(!have.has(p.id)){cur.push({...p});add++}})}save();document.title="Admin: merged "+add+" new videos"}drawGuide();drawEditor();tick();if(ADMIN)fillLens()}).catch(()=>{});
 </script>
 </body>
 </html>
