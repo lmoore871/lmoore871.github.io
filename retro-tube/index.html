@@ -107,11 +107,11 @@ if(!ADMIN)L={};
 let db=null,isOwner=false,loaded=false,saving=Promise.resolve();
 const save=()=>{try{localStorage.setItem("wctv",JSON.stringify(L))}catch(e){}
  if(db&&isOwner){saving=saving.then(async()=>{for(const c of CH){try{await db.doc("lineup/c"+c.n).set({items:L[c.n]||[]})}catch(e){$("bmsg").textContent="Couldn't save to the shared lineup: "+(e.message||e.code||"error");return}}})}};
-let cur=1,last="",on=false;
+let cur=1,last="",on=false;const DBG={};
 const $=id=>document.getElementById(id);
 
 function segs(c){
- const prog=(L[c.n]||[]).filter(p=>p.d>0),pool=c.n==3?[]:(L[3]||[]).filter(p=>p.d>0),s=[];
+ const DEFD={2:1500,3:45,5:600,7:5400,9:900,11:300,32:600,44:600,50:240},dd=(p,x)=>({...p,d:p.d>0?p.d:x}),prog=(L[c.n]||[]).map(p=>dd(p,DEFD[c.n]||600)),pool=c.n==3?[]:(L[3]||[]).map(p=>dd(p,45)),s=[];
  prog.forEach((p,i)=>{s.push({...p,k:"p"});
   if(pool.length)for(let j=0;j<3;j++)s.push({...pool[(i*3+j)%pool.length],k:"ad"})});
  return s;
@@ -145,7 +145,7 @@ function tick(){
  if(!a){$("bars").style.display="flex";$("msg").innerHTML="CH "+c.n+" &mdash; "+c.name+"<br>Off the air. Press E to add programming.";if(pf){pf.style.display="none";pcmd("pauseVideo")}return}
  $("bars").style.display="none";
  const v={id:a.seg.id,off:a.off};
- if(!pf)ensurePlayer(v);else{pf.style.display="block";pend=v;pflush()}
+ if(!pf)ensurePlayer(v);else{pf.style.display="block";if(/[?&]classic\b/.test(location.search))pf.src="https://www.youtube-nocookie.com/embed/"+v.id+"?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&start="+v.off;else{pend=v;pflush()}}
 }
 function osd(){
  const c=CH[cur],a=nowOn(c,Math.floor(Date.now()/1000));
@@ -172,7 +172,7 @@ function drawGuide(){
 }
 function drawEditor(){
  const c=CH.find(x=>x.n==$("esel").value),l=L[c.n]||[];
- $("elist").innerHTML=l.map((p,i)=>"<li>"+p.t+" ("+Math.round(p.d/60)+" min) <button class='b' data-d='"+i+"'>x</button></li>").join("")||"<li><i>Nothing yet. "+c.hint+"</i></li>";
+ $("elist").innerHTML=l.map((p,i)=>"<li>"+p.t+(p.d>0?" ("+Math.round(p.d/60)+" min) ":" (length unknown) ")+"<button class='b' data-d='"+i+"'>x</button></li>").join("")||"<li><i>Nothing yet. "+c.hint+"</i></li>";
 }
 $("esel").innerHTML=CH.map(c=>"<option value='"+c.n+"'>"+c.n+" &ndash; "+c.name+"</option>").join("");
 $("esel").onchange=drawEditor;
@@ -277,9 +277,12 @@ addEventListener("keydown",e=>{
 });
 setInterval(()=>{tick();if($("guide").classList.contains("open"))drawGuide()},1000);
 if(!ADMIN)$("ed").style.display="none";
-$("msg").innerHTML="Windy City TV";drawGuide();drawEditor();
+$("msg").innerHTML="Windy City TV";
+if(/[?&]debug\b/.test(location.search))setInterval(()=>{let t=document.getElementById("dbg");if(!t){t=document.createElement("pre");t.id="dbg";t.style.cssText="position:fixed;bottom:0;left:0;right:0;max-height:40vh;overflow:auto;background:#000d;color:#0f0;font-size:11px;margin:0;padding:6px;z-index:99";document.body.appendChild(t)}
+ const c=CH[cur],s=segs(c),a=nowOn(c,Math.floor(Date.now()/1000));
+ t.textContent="lineup.json http:"+DBG.status+" error:"+(DBG.err||"none")+"\nchannels in memory: "+Object.keys(L).map(k=>k+"="+L[k].length).join("  ")+"\ntuned: ch"+c.n+"  segments:"+s.length+"\nnow playing: "+(a?a.seg.id+" offset "+a.off+"s":"nothing")+"\nplayer:"+(pf?"created":"none")+" ready:"+pready+" power:"+on},1000);drawGuide();drawEditor();
 $("bpub").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,1)],{type:"application/json"}));a.download="lineup.json";a.click();$("bmsg").textContent="Downloaded lineup.json. Upload it to your site next to index.html."}catch(e){$("bmsg").textContent="Couldn't download the file."}};
-fetch("lineup.json?"+Date.now()).then(r=>r.ok?r.json():{}).then(j=>{j=j||{};if(!ADMIN)L=j;else{if(/[?&]reset\b/.test(location.search))L={};let add=0;for(const c in j){const cur=L[c]=L[c]||[],have=new Set(cur.map(p=>p.id));(j[c]||[]).forEach(p=>{if(!have.has(p.id)){cur.push({...p});add++}})}save();document.title="Admin: merged "+add+" new videos"}drawGuide();drawEditor();tick();if(ADMIN)fillLens()}).catch(()=>{});
+fetch("lineup.json?"+Date.now()).then(r=>{DBG.status=r.status;return r.ok?r.json():{}}).catch(e=>{DBG.err=String(e);return {}}).then(j=>{j=j||{};if(!ADMIN)L=j;else{if(/[?&]reset\b/.test(location.search))L={};let add=0;for(const c in j){const cur=L[c]=L[c]||[],have=new Set(cur.map(p=>p.id));(j[c]||[]).forEach(p=>{if(!have.has(p.id)){cur.push({...p});add++}})}save();document.title="Admin: merged "+add+" new videos"}drawGuide();drawEditor();tick();if(ADMIN)fillLens()}).catch(()=>{});
 </script>
 </body>
 </html>
