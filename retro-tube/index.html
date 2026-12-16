@@ -59,32 +59,63 @@ p.n{color:var(--dim);font-size:.8rem}
 .knob.act{outline:2px solid #ffb00066}
 .grille{flex:1;height:54px;border-radius:8px;background:repeating-linear-gradient(90deg,#0a0705 0 4px,#2b2018 4px 8px)}
 @media(max-width:600px){.knob{width:54px;height:54px}.ant{height:90px}.screen{border-width:5px}}
+.ant{width:min(100%,300px);height:84px;margin:0 auto -8px;position:relative;z-index:1}
+.set{width:100%;max-width:640px;margin:0 auto}
+.shell{display:flex;gap:10px;background:linear-gradient(#262626,#0e0e0e 8%,#0a0a0a);border-radius:12px 12px 6px 6px;padding:14px 14px 16px;border:1px solid #000;box-shadow:0 14px 34px #000c,inset 0 2px 0 #555,inset 0 -4px 0 #000}
+.wood{flex:1;min-width:0;padding:14px;border-radius:3px;border:2px solid #1b0a05;background:linear-gradient(#0003,#0005),repeating-linear-gradient(90deg,#6b2a1a 0 1px,#7d3322 1px 3px,#5f2416 3px 4px,#74301f 4px 7px)}
+.bezel{background:linear-gradient(#2a2a2a,#070707);border-radius:14px;padding:12px;box-shadow:inset 0 0 14px #000,0 0 0 2px #000}
+.bezel .screen{border:0;border-radius:28px/22px;max-height:none;box-shadow:inset 0 0 34px #000}
+#scr iframe{filter:brightness(var(--br,1)) contrast(var(--ct,1))}
+.side{width:24%;min-width:92px;display:flex;flex-direction:column;gap:10px}
+.ctrls{background:#0c0c0c;border:1px solid #2c2c2c;border-radius:6px;padding:8px 6px 10px;box-shadow:inset 0 0 8px #000}
+.dl{font:700 .55rem Arial,sans-serif;color:#ddd;letter-spacing:.12em;margin-left:4px}
+.dial{position:relative;width:100%;max-width:92px;aspect-ratio:1;margin:0 auto 6px}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial .knob{position:absolute;inset:22%;width:auto;height:auto;margin:0;border:3px solid #050505;background:repeating-conic-gradient(#e2e2e2 0 5deg,#8d8d8d 5deg 10deg);box-shadow:0 3px 6px #000c,inset 0 0 4px #0008}
+.dial .knob::after{inset:18%;background:radial-gradient(#f4f4f4,#9a9a9a 70%,#555)}
+.dial .knob i{background:#111;top:6%;height:26%;width:5px;margin-left:-2.5px;z-index:2}
+.dial .knob.act{outline:none}
+.btns{display:flex;justify-content:space-between;gap:2px;margin-top:6px}
+.bt{flex:1;text-align:center;font:700 .38rem Arial,sans-serif;color:#ccc;letter-spacing:.04em}
+.bt button{display:block;width:80%;max-width:20px;aspect-ratio:1;margin:0 auto 3px;border-radius:50%;border:2px solid #000;background:radial-gradient(#666,#1a1a1a);cursor:pointer;padding:0;touch-action:manipulation}
+.bt button:active{background:#000}
+.spk{flex:1;min-height:70px;border-radius:3px;border:2px solid #1b0a05;background:repeating-linear-gradient(0deg,#7a3322 0 2px,#2a0d07 2px 5px)}
+.base{width:90%;height:14px;margin:0 auto;background:linear-gradient(#141414,#000);border-radius:0 0 8px 8px;box-shadow:0 8px 12px #000a}
+.ctl{margin:16px 0 4px}
+@media(max-width:600px){.shell{padding:8px;gap:6px}.wood{padding:8px}.bezel{padding:7px}.side{min-width:74px;gap:6px}.ant{height:64px}}
 </style>
 </head>
 <body>
 <h1>Windy City TV</h1>
 <div class="ant" id="ant"><svg viewBox="0 0 300 120"><g stroke="#cfd3d6" stroke-width="3" stroke-linecap="round"><line x1="150" y1="112" x2="62" y2="12"/><line x1="150" y1="112" x2="244" y2="24"/></g><circle cx="62" cy="12" r="5" fill="#cfd3d6"/><circle cx="244" cy="24" r="5" fill="#cfd3d6"/><ellipse cx="150" cy="114" rx="34" ry="9" fill="#222"/><ellipse cx="150" cy="110" rx="22" ry="7" fill="#333"/></svg></div>
-<div class="tv">
- <div class="screen" id="scr">
+<div class="set">
+ <div class="shell">
+  <div class="wood"><div class="bezel"><div class="screen" id="scr">
   <div class="bars" id="bars"><span id="msg"></span></div>
   <div id="tunein"><span id="tl"></span></div>
   <canvas id="st" width="160" height="120"></canvas>
   <div id="touch"></div>
   <div class="osd" id="osd"></div>
   <button id="power">&#9211; Click to turn on the TV</button>
+ </div></div></div>
+  <div class="side">
+   <div class="ctrls">
+    <div class="dl">VHF</div><div class="dial"><svg viewBox="0 0 100 100"><line x1="27.0" y1="69.3" x2="24.0" y2="71.9" stroke="#bbb" stroke-width="1.2"/><text x="18.6" y="76.4" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">2</text><line x1="20.7" y1="43.8" x2="16.7" y2="42.9" stroke="#bbb" stroke-width="1.2"/><text x="9.9" y="41.5" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">3</text><line x1="36.8" y1="23.0" x2="35.1" y2="19.4" stroke="#bbb" stroke-width="1.2"/><text x="32.0" y="13.1" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">5</text><line x1="63.2" y1="23.0" x2="64.9" y2="19.4" stroke="#bbb" stroke-width="1.2"/><text x="68.0" y="13.1" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">7</text><line x1="79.3" y1="43.8" x2="83.3" y2="42.9" stroke="#bbb" stroke-width="1.2"/><text x="90.1" y="41.5" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">9</text><line x1="73.0" y1="69.3" x2="76.0" y2="71.9" stroke="#bbb" stroke-width="1.2"/><text x="81.4" y="76.4" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">11</text></svg><div class="knob" id="kv"><i></i></div></div>
+    <div class="dl">UHF</div><div class="dial"><svg viewBox="0 0 100 100"><line x1="27.0" y1="69.3" x2="24.0" y2="71.9" stroke="#bbb" stroke-width="1.2"/><text x="18.6" y="76.4" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">32</text><line x1="50.0" y1="20.0" x2="50.0" y2="16.0" stroke="#bbb" stroke-width="1.2"/><text x="50.0" y="9.0" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">44</text><line x1="73.0" y1="69.3" x2="76.0" y2="71.9" stroke="#bbb" stroke-width="1.2"/><text x="81.4" y="76.4" fill="#eee" font-size="10" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="middle">50</text></svg><div class="knob" id="ku"><i></i></div></div>
+    <span id="kvl" hidden></span><span id="kul" hidden></span>
+    <div class="btns"><div class="bt"><button id="bct" aria-label="Contrast"></button>CONTRAST</div><div class="bt"><button id="bbr" aria-label="Brightness"></button>BRIGHT</div><div class="bt"><button id="bvl" aria-label="Volume"></button>VOLUME</div></div>
+   </div>
+   <div class="spk"></div>
+  </div>
  </div>
- <div class="panel">
-  <div class="kn"><div class="knob" id="kv"><i></i></div>VHF <b id="kvl">&ndash;</b></div>
-  <div class="grille"></div>
-  <div class="kn"><div class="knob" id="ku"><i></i></div>UHF <b id="kul">&ndash;</b></div>
- </div>
- <div class="ctl">
+ <div class="base"></div>
+</div>
+<div class="ctl">
   <button class="b" id="up">CH &#9650;</button>
   <button class="b" id="dn">CH &#9660;</button>
   <button class="b" id="gd">Guide (G)</button>
   <button class="b" id="ed">Admin (E)</button>
  </div>
-</div>
 
 <div class="pane" id="guide"><div class="grid"><table id="gt"></table></div><p class="n">Click a row to tune in. Everyone watching sees the same thing at the same moment, like real TV.</p></div>
 
@@ -133,11 +164,14 @@ if(!ADMIN)L={};
 let db=null,isOwner=false,loaded=false,saving=Promise.resolve();
 const save=()=>{try{localStorage.setItem("wctv",JSON.stringify(L))}catch(e){}
  if(db&&isOwner){saving=saving.then(async()=>{for(const c of CH){try{await db.doc("lineup/c"+c.n).set({items:L[c.n]||[]})}catch(e){$("bmsg").textContent="Couldn't save to the shared lineup: "+(e.message||e.code||"error");return}}})}};
-let cur=1,last="",on=false;const DBG={};
+let cur=1,last="",on=false;const DBG={};let VOL=100;
+let BAD=new Set();try{BAD=new Set(JSON.parse(localStorage.getItem("wctvbad")||"[]"))}catch(e){}
+const badSave=()=>{try{localStorage.setItem("wctvbad",JSON.stringify([...BAD]))}catch(e){}};
+if(/[?&]resetbad\b/.test(location.search)){BAD.clear();badSave()}
 const $=id=>document.getElementById(id);
 
 function segs(c){
- const DEFD={2:1500,3:45,5:600,7:5400,9:900,11:300,32:600,44:600,50:240},dd=(p,x)=>({...p,d:p.d>0?p.d:x}),prog=(L[c.n]||[]).map(p=>dd(p,DEFD[c.n]||600)),pool=c.n==3?[]:(L[3]||[]).map(p=>dd(p,45)),s=[];
+ const DEFD={2:1500,3:45,5:600,7:5400,9:900,11:300,32:600,44:600,50:240},dd=(p,x)=>({...p,d:p.d>0?p.d:x}),prog=(L[c.n]||[]).filter(p=>!BAD.has(p.id)).map(p=>dd(p,DEFD[c.n]||600)),pool=c.n==3?[]:(L[3]||[]).filter(p=>!BAD.has(p.id)).map(p=>dd(p,45)),s=[];
  prog.forEach((p,i)=>{s.push({...p,k:"p"});
   if(pool.length)for(let j=0;j<3;j++)s.push({...pool[(i*3+j)%pool.length],k:"ad"})});
  return s;
@@ -150,15 +184,15 @@ function nowOn(c,T){
   if(t<s[i].d)return{seg:s[i],off:Math.floor(t),start:T-Math.floor(t),next:s[(i+1)%s.length]};
   t-=s[i].d}
 }
-let pf=null,pready=false,pend=null,pstate=-2,lastLoad=0,retries=0;
+let pf=null,pready=false,pend=null,pstate=-2,lastLoad=0,retries=0,curVid="";
 function pcmd(func,args){try{pf.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
-function pflush(){if(pready&&pend){pcmd("loadVideoById",[{videoId:pend.id,startSeconds:pend.off}]);lastLoad=Date.now();pstate=-2;pend=null}}
+function pflush(){if(pready&&pend){pcmd("loadVideoById",[{videoId:pend.id,startSeconds:pend.off}]);lastLoad=Date.now();pstate=-2;pend=null;pcmd("setVolume",[VOL])}}
 function ensurePlayer(v){
  pf=document.createElement("iframe");pf.referrerPolicy="strict-origin-when-cross-origin";
  pf.allow="autoplay; encrypted-media; fullscreen";pf.setAttribute("playsinline","");
  pf.src="https://www.youtube-nocookie.com/embed/"+v.id+"?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&start="+v.off;
  pf.onload=()=>{const iv=setInterval(()=>{if(pready){clearInterval(iv);return}try{pf.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(e){}},300)};
- addEventListener("message",e=>{if(!pf||e.source!==pf.contentWindow)return;if(!pready){pready=true;pflush()}try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data,i=m&&m.info;if(i&&i.playerState!=null)pstate=i.playerState}catch(x){}});
+ addEventListener("message",e=>{if(!pf||e.source!==pf.contentWindow)return;if(!pready){pready=true;pflush()}try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data,i=m&&m.info;if(i&&i.playerState!=null)pstate=i.playerState;if(m&&m.event=="onError"&&curVid){BAD.add(curVid);if([100,101,150,153].includes(m.info))badSave();last="";setTimeout(tick,150)}}catch(x){}});
  setTimeout(()=>{if(!pready){pready=true;pflush()}},3500);
  $("scr").insertBefore(pf,$("st"));
 }
@@ -166,11 +200,11 @@ function tick(){
  if(!on)return;
  const T=Math.floor(Date.now()/1000),c=CH[cur],a=nowOn(c,T);
  const key=a?a.seg.id+a.start:"none"+c.n;
- if(key===last){if(a&&pf&&pready&&Date.now()-lastLoad>6000&&(pstate===-1||pstate===0||pstate===5)&&retries<3){retries++;pend={id:a.seg.id,off:a.off};pflush()}return}
+ if(key===last){if(a&&pf&&pready&&Date.now()-lastLoad>6000&&(pstate===-1||pstate===0||pstate===5)&&retries<3){retries++;pend={id:a.seg.id,off:a.off};pflush()}else if(a&&pf&&pready&&retries>=3&&pstate===-1&&Date.now()-lastLoad>9000){BAD.add(a.seg.id);last=""}return}
  last=key;retries=0;
  if(!a){$("bars").style.display="flex";$("msg").innerHTML="CH "+c.n+" &mdash; "+c.name+"<br>Off the air. Press E to add programming.";if(pf){pf.style.display="none";pcmd("pauseVideo")}return}
  $("bars").style.display="none";
- const v={id:a.seg.id,off:a.off};
+ const v={id:a.seg.id,off:a.off};curVid=v.id;
  if(!pf)ensurePlayer(v);else{pf.style.display="block";if(/[?&]classic\b/.test(location.search))pf.src="https://www.youtube-nocookie.com/embed/"+v.id+"?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&start="+v.off;else{pend=v;pflush()}}
 }
 function osd(){
@@ -201,6 +235,12 @@ function knobClick(g,e){
  tune(CH.findIndex(c=>c.n==g[np]));
 }
 $("kv").onclick=e=>knobClick(VHF,e);$("ku").onclick=e=>knobClick(UHF,e);
+const LV=[.7,.85,1,1.15,1.3],VLS=[0,25,50,75,100];let bi=2,ci=2,vi=4;
+function hud(t){const o=$("osd");o.innerHTML=t;o.classList.add("show");clearTimeout(osd.t);osd.t=setTimeout(()=>o.classList.remove("show"),1500)}
+const lv=n=>"&#9608;".repeat(n+1)+"&#9617;".repeat(4-n);
+$("bbr").onclick=()=>{bi=(bi+1)%5;$("scr").style.setProperty("--br",LV[bi]);hud("BRIGHT<small>"+lv(bi)+"</small>")};
+$("bct").onclick=()=>{ci=(ci+1)%5;$("scr").style.setProperty("--ct",LV[ci]);hud("CONTRAST<small>"+lv(ci)+"</small>")};
+$("bvl").onclick=()=>{vi=(vi+1)%5;VOL=VLS[vi];pcmd("setVolume",[VOL]);hud("VOLUME<small>"+(vi?lv(vi-1):"MUTE")+"</small>")};
 function tune(i){cur=(i+CH.length)%CH.length;last="";fx();knobs();drawGuide();setTimeout(tick,500)}
 function fmt(a){return a?(a.seg.k=="ad"?"Commercial break":a.seg.t):"&mdash;"}
 function drawGuide(){
