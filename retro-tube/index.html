@@ -59,6 +59,7 @@ p.n{color:var(--dim);font-size:.8rem}
 .knob.act{outline:2px solid #ffb00066}
 .grille{flex:1;height:54px;border-radius:8px;background:repeating-linear-gradient(90deg,#0a0705 0 4px,#2b2018 4px 8px)}
 @media(max-width:600px){.knob{width:54px;height:54px}.ant{height:90px}.screen{border-width:5px}}
+<<<<<<< HEAD
 .ant{width:min(100%,300px);height:84px;margin:0 auto -8px;position:relative;z-index:1}
 .set{width:100%;max-width:640px;margin:0 auto}
 .shell{display:flex;gap:10px;background:linear-gradient(#262626,#0e0e0e 8%,#0a0a0a);border-radius:12px 12px 6px 6px;padding:14px 14px 16px;border:1px solid #000;box-shadow:0 14px 34px #000c,inset 0 2px 0 #555,inset 0 -4px 0 #000}
@@ -83,14 +84,21 @@ p.n{color:var(--dim);font-size:.8rem}
 .base{width:90%;height:14px;margin:0 auto;background:linear-gradient(#141414,#000);border-radius:0 0 8px 8px;box-shadow:0 8px 12px #000a}
 .ctl{margin:16px 0 4px}
 @media(max-width:600px){.shell{padding:8px;gap:6px}.wood{padding:8px}.bezel{padding:7px}.side{min-width:74px;gap:6px}.ant{height:64px}}
+=======
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
 </style>
 </head>
 <body>
 <h1>Windy City TV</h1>
 <div class="ant" id="ant"><svg viewBox="0 0 300 120"><g stroke="#cfd3d6" stroke-width="3" stroke-linecap="round"><line x1="150" y1="112" x2="62" y2="12"/><line x1="150" y1="112" x2="244" y2="24"/></g><circle cx="62" cy="12" r="5" fill="#cfd3d6"/><circle cx="244" cy="24" r="5" fill="#cfd3d6"/><ellipse cx="150" cy="114" rx="34" ry="9" fill="#222"/><ellipse cx="150" cy="110" rx="22" ry="7" fill="#333"/></svg></div>
+<<<<<<< HEAD
 <div class="set">
  <div class="shell">
   <div class="wood"><div class="bezel"><div class="screen" id="scr">
+=======
+<div class="tv">
+ <div class="screen" id="scr">
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
   <div class="bars" id="bars"><span id="msg"></span></div>
   <div id="tunein"><span id="tl"></span></div>
   <canvas id="st" width="160" height="120"></canvas>
@@ -108,9 +116,18 @@ p.n{color:var(--dim);font-size:.8rem}
    <div class="spk"></div>
   </div>
  </div>
+<<<<<<< HEAD
  <div class="base"></div>
 </div>
 <div class="ctl">
+=======
+ <div class="panel">
+  <div class="kn"><div class="knob" id="kv"><i></i></div>VHF <b id="kvl">&ndash;</b></div>
+  <div class="grille"></div>
+  <div class="kn"><div class="knob" id="ku"><i></i></div>UHF <b id="kul">&ndash;</b></div>
+ </div>
+ <div class="ctl">
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
   <button class="b" id="up">CH &#9650;</button>
   <button class="b" id="dn">CH &#9660;</button>
   <button class="b" id="gd">Guide (G)</button>
@@ -184,15 +201,25 @@ function nowOn(c,T){
   if(t<s[i].d)return{seg:s[i],off:Math.floor(t),start:T-Math.floor(t),next:s[(i+1)%s.length]};
   t-=s[i].d}
 }
+<<<<<<< HEAD
 let pf=null,pready=false,pend=null,pstate=-2,lastLoad=0,retries=0,curVid="";
 function pcmd(func,args){try{pf.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
 function pflush(){if(pready&&pend){pcmd("loadVideoById",[{videoId:pend.id,startSeconds:pend.off}]);lastLoad=Date.now();pstate=-2;pend=null;pcmd("setVolume",[VOL])}}
+=======
+let pf=null,pready=false,pend=null,pstate=-2,lastLoad=0,retries=0;
+function pcmd(func,args){try{pf.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
+function pflush(){if(pready&&pend){pcmd("loadVideoById",[{videoId:pend.id,startSeconds:pend.off}]);lastLoad=Date.now();pstate=-2;pend=null}}
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
 function ensurePlayer(v){
  pf=document.createElement("iframe");pf.referrerPolicy="strict-origin-when-cross-origin";
  pf.allow="autoplay; encrypted-media; fullscreen";pf.setAttribute("playsinline","");
  pf.src="https://www.youtube-nocookie.com/embed/"+v.id+"?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&start="+v.off;
  pf.onload=()=>{const iv=setInterval(()=>{if(pready){clearInterval(iv);return}try{pf.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(e){}},300)};
+<<<<<<< HEAD
  addEventListener("message",e=>{if(!pf||e.source!==pf.contentWindow)return;if(!pready){pready=true;pflush()}try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data,i=m&&m.info;if(i&&i.playerState!=null)pstate=i.playerState;if(m&&m.event=="onError"&&curVid){BAD.add(curVid);if([100,101,150,153].includes(m.info))badSave();last="";setTimeout(tick,150)}}catch(x){}});
+=======
+ addEventListener("message",e=>{if(!pf||e.source!==pf.contentWindow)return;if(!pready){pready=true;pflush()}try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data,i=m&&m.info;if(i&&i.playerState!=null)pstate=i.playerState}catch(x){}});
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
  setTimeout(()=>{if(!pready){pready=true;pflush()}},3500);
  $("scr").insertBefore(pf,$("st"));
 }
@@ -200,7 +227,11 @@ function tick(){
  if(!on)return;
  const T=Math.floor(Date.now()/1000),c=CH[cur],a=nowOn(c,T);
  const key=a?a.seg.id+a.start:"none"+c.n;
+<<<<<<< HEAD
  if(key===last){if(a&&pf&&pready&&Date.now()-lastLoad>6000&&(pstate===-1||pstate===0||pstate===5)&&retries<3){retries++;pend={id:a.seg.id,off:a.off};pflush()}else if(a&&pf&&pready&&retries>=3&&pstate===-1&&Date.now()-lastLoad>9000){BAD.add(a.seg.id);last=""}return}
+=======
+ if(key===last){if(a&&pf&&pready&&Date.now()-lastLoad>6000&&(pstate===-1||pstate===0||pstate===5)&&retries<3){retries++;pend={id:a.seg.id,off:a.off};pflush()}return}
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
  last=key;retries=0;
  if(!a){$("bars").style.display="flex";$("msg").innerHTML="CH "+c.n+" &mdash; "+c.name+"<br>Off the air. Press E to add programming.";if(pf){pf.style.display="none";pcmd("pauseVideo")}return}
  $("bars").style.display="none";
@@ -235,12 +266,15 @@ function knobClick(g,e){
  tune(CH.findIndex(c=>c.n==g[np]));
 }
 $("kv").onclick=e=>knobClick(VHF,e);$("ku").onclick=e=>knobClick(UHF,e);
+<<<<<<< HEAD
 const LV=[.7,.85,1,1.15,1.3],VLS=[0,25,50,75,100];let bi=2,ci=2,vi=4;
 function hud(t){const o=$("osd");o.innerHTML=t;o.classList.add("show");clearTimeout(osd.t);osd.t=setTimeout(()=>o.classList.remove("show"),1500)}
 const lv=n=>"&#9608;".repeat(n+1)+"&#9617;".repeat(4-n);
 $("bbr").onclick=()=>{bi=(bi+1)%5;$("scr").style.setProperty("--br",LV[bi]);hud("BRIGHT<small>"+lv(bi)+"</small>")};
 $("bct").onclick=()=>{ci=(ci+1)%5;$("scr").style.setProperty("--ct",LV[ci]);hud("CONTRAST<small>"+lv(ci)+"</small>")};
 $("bvl").onclick=()=>{vi=(vi+1)%5;VOL=VLS[vi];pcmd("setVolume",[VOL]);hud("VOLUME<small>"+(vi?lv(vi-1):"MUTE")+"</small>")};
+=======
+>>>>>>> 7c0b8fbdf17a75ba3d8c25e65deee24cdd1dcb6d
 function tune(i){cur=(i+CH.length)%CH.length;last="";fx();knobs();drawGuide();setTimeout(tick,500)}
 function fmt(a){return a?(a.seg.k=="ad"?"Commercial break":a.seg.t):"&mdash;"}
 function drawGuide(){
