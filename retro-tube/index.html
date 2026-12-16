@@ -40,17 +40,43 @@ li{margin:4px 0}
 p.n{color:var(--dim);font-size:.8rem}
 @media(max-width:600px){body{padding:6px}.tv{padding:10px;border-radius:14px}.screen{border-radius:22px/16px;border-width:4px;max-height:none}button.b{padding:13px 16px;font-size:1rem}h1{font-size:.9rem}.osd{font-size:1.2rem}}
 #touch{position:absolute;inset:0;z-index:4;touch-action:none}
+.tv{background:linear-gradient(#0000,#0006),repeating-linear-gradient(90deg,#6b4428 0 5px,#5a3a22 5px 9px,#704a2c 9px 11px,#4e321d 11px 15px);border:3px solid #2a190d;box-shadow:0 12px 40px #000c,inset 0 2px 0 #ffffff22}
+.screen{box-shadow:inset 0 0 50px #000,0 0 0 8px #1a1a1a,0 0 0 11px #3a2a1c}
+.ant{width:min(100%,420px);height:120px;margin:0 auto -10px;position:relative;z-index:1}
+.ant svg{width:100%;height:100%;transform-origin:50% 100%}
+.ant.wig svg{animation:wig .7s}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}60%{transform:rotate(2.5deg)}}
+#tunein{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;background:#000}
+#tunein.on{display:flex}
+#tunein.tb{background:linear-gradient(90deg,#c0c0c0 0 14.3%,#c0c000 0 28.6%,#00c0c0 0 42.9%,#00c000 0 57.1%,#c000c0 0 71.4%,#c00000 0 85.7%,#0000c0 0)}
+#tunein span{display:none;background:#000c;color:#fff;padding:8px 14px;font-size:1.2rem;letter-spacing:.1em}
+#tunein.tb span{display:block}
+.panel{display:flex;align-items:center;justify-content:space-around;gap:12px;margin-top:16px;background:#1c1510;border-radius:10px;padding:10px 16px;box-shadow:inset 0 2px 8px #000}
+.kn{text-align:center;font-size:.7rem;color:#c9b793;letter-spacing:.15em}
+.knob{width:64px;height:64px;border-radius:50%;margin:0 auto 4px;cursor:pointer;background:repeating-conic-gradient(#2a2a2a 0 6deg,#3b3b3b 6deg 12deg);border:3px solid #111;box-shadow:0 3px 8px #000a,inset 0 0 10px #000;position:relative;transition:transform .35s cubic-bezier(.3,1.4,.5,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.knob::after{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(#777,#222)}
+.knob i{position:absolute;left:50%;top:5px;width:4px;height:16px;margin-left:-2px;background:#f2e6cf;border-radius:2px;z-index:2}
+.knob.act{outline:2px solid #ffb00066}
+.grille{flex:1;height:54px;border-radius:8px;background:repeating-linear-gradient(90deg,#0a0705 0 4px,#2b2018 4px 8px)}
+@media(max-width:600px){.knob{width:54px;height:54px}.ant{height:90px}.screen{border-width:5px}}
 </style>
 </head>
 <body>
 <h1>Windy City TV</h1>
+<div class="ant" id="ant"><svg viewBox="0 0 300 120"><g stroke="#cfd3d6" stroke-width="3" stroke-linecap="round"><line x1="150" y1="112" x2="62" y2="12"/><line x1="150" y1="112" x2="244" y2="24"/></g><circle cx="62" cy="12" r="5" fill="#cfd3d6"/><circle cx="244" cy="24" r="5" fill="#cfd3d6"/><ellipse cx="150" cy="114" rx="34" ry="9" fill="#222"/><ellipse cx="150" cy="110" rx="22" ry="7" fill="#333"/></svg></div>
 <div class="tv">
  <div class="screen" id="scr">
   <div class="bars" id="bars"><span id="msg"></span></div>
+  <div id="tunein"><span id="tl"></span></div>
   <canvas id="st" width="160" height="120"></canvas>
   <div id="touch"></div>
   <div class="osd" id="osd"></div>
   <button id="power">&#9211; Click to turn on the TV</button>
+ </div>
+ <div class="panel">
+  <div class="kn"><div class="knob" id="kv"><i></i></div>VHF <b id="kvl">&ndash;</b></div>
+  <div class="grille"></div>
+  <div class="kn"><div class="knob" id="ku"><i></i></div>UHF <b id="kul">&ndash;</b></div>
  </div>
  <div class="ctl">
   <button class="b" id="up">CH &#9650;</button>
@@ -124,15 +150,15 @@ function nowOn(c,T){
   if(t<s[i].d)return{seg:s[i],off:Math.floor(t),start:T-Math.floor(t),next:s[(i+1)%s.length]};
   t-=s[i].d}
 }
-let pf=null,pready=false,pend=null;
+let pf=null,pready=false,pend=null,pstate=-2,lastLoad=0,retries=0;
 function pcmd(func,args){try{pf.contentWindow.postMessage(JSON.stringify({event:"command",func,args:args||[]}),"*")}catch(e){}}
-function pflush(){if(pready&&pend){pcmd("loadVideoById",[{videoId:pend.id,startSeconds:pend.off}]);pend=null}}
+function pflush(){if(pready&&pend){pcmd("loadVideoById",[{videoId:pend.id,startSeconds:pend.off}]);lastLoad=Date.now();pstate=-2;pend=null}}
 function ensurePlayer(v){
  pf=document.createElement("iframe");pf.referrerPolicy="strict-origin-when-cross-origin";
  pf.allow="autoplay; encrypted-media; fullscreen";pf.setAttribute("playsinline","");
  pf.src="https://www.youtube-nocookie.com/embed/"+v.id+"?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1&start="+v.off;
  pf.onload=()=>{const iv=setInterval(()=>{if(pready){clearInterval(iv);return}try{pf.contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(e){}},300)};
- addEventListener("message",e=>{if(pf&&e.source===pf.contentWindow&&!pready){pready=true;pflush()}});
+ addEventListener("message",e=>{if(!pf||e.source!==pf.contentWindow)return;if(!pready){pready=true;pflush()}try{const m=typeof e.data=="string"?JSON.parse(e.data):e.data,i=m&&m.info;if(i&&i.playerState!=null)pstate=i.playerState}catch(x){}});
  setTimeout(()=>{if(!pready){pready=true;pflush()}},3500);
  $("scr").insertBefore(pf,$("st"));
 }
@@ -140,8 +166,8 @@ function tick(){
  if(!on)return;
  const T=Math.floor(Date.now()/1000),c=CH[cur],a=nowOn(c,T);
  const key=a?a.seg.id+a.start:"none"+c.n;
- if(key===last)return;
- last=key;
+ if(key===last){if(a&&pf&&pready&&Date.now()-lastLoad>6000&&(pstate===-1||pstate===0||pstate===5)&&retries<3){retries++;pend={id:a.seg.id,off:a.off};pflush()}return}
+ last=key;retries=0;
  if(!a){$("bars").style.display="flex";$("msg").innerHTML="CH "+c.n+" &mdash; "+c.name+"<br>Off the air. Press E to add programming.";if(pf){pf.style.display="none";pcmd("pauseVideo")}return}
  $("bars").style.display="none";
  const v={id:a.seg.id,off:a.off};
@@ -153,15 +179,29 @@ function osd(){
  o.innerHTML=c.n+"<small>"+c.name+(a?" &mdash; "+(a.seg.k=="ad"?"[Commercial break]":a.seg.t):"")+"</small>";
  o.classList.add("show");clearTimeout(osd.t);osd.t=setTimeout(()=>o.classList.remove("show"),3500);
 }
-function tune(i){
- cur=(i+CH.length)%CH.length;last="";
- const cv=$("st"),x=cv.getContext("2d");cv.classList.add("on");
- const iv=setInterval(()=>{const d=x.createImageData(160,120);
-  for(let p=0;p<d.data.length;p+=4){const v=Math.random()*255;d.data[p]=d.data[p+1]=d.data[p+2]=v;d.data[p+3]=255}
-  x.putImageData(d,0,0)},50);
- setTimeout(()=>{clearInterval(iv);cv.classList.remove("on");tick();osd()},450);
- drawGuide();
+const VHF=[2,3,5,7,9,11],UHF=[32,44,50];
+function fx(){
+ const cv=$("st"),x=cv.getContext("2d"),ti=$("tunein");
+ $("tl").textContent="CH "+CH[cur].n;
+ clearTimeout(fx.a);clearTimeout(fx.b);clearInterval(fx.iv);
+ cv.classList.add("on");ti.classList.remove("tb");ti.classList.add("on");
+ fx.iv=setInterval(()=>{const d=x.createImageData(160,120);for(let p=0;p<d.data.length;p+=4){const v=Math.random()*255;d.data[p]=d.data[p+1]=d.data[p+2]=v;d.data[p+3]=255}x.putImageData(d,0,0)},50);
+ fx.a=setTimeout(()=>{cv.classList.remove("on");ti.classList.add("tb")},550);
+ fx.b=setTimeout(()=>{clearInterval(fx.iv);ti.classList.remove("on","tb");osd()},1700);
+ const an=$("ant");an.classList.remove("wig");void an.offsetWidth;an.classList.add("wig");
 }
+function knobs(){
+ const n=CH[cur].n;
+ [["kv",VHF],["ku",UHF]].forEach(([id,g])=>{const k=$(id),p=g.indexOf(n);
+  if(p>=0){k.style.transform="rotate("+(-130+p*(260/(g.length-1)))+"deg)";k.classList.add("act");$(id+"l").textContent=n}else k.classList.remove("act")})}
+function knobClick(g,e){
+ if(!on)return;
+ const r=e.currentTarget.getBoundingClientRect(),dir=(e.clientX-r.left<r.width/2)?-1:1,p=g.indexOf(CH[cur].n);
+ const np=p<0?(dir>0?0:g.length-1):(p+dir+g.length)%g.length;
+ tune(CH.findIndex(c=>c.n==g[np]));
+}
+$("kv").onclick=e=>knobClick(VHF,e);$("ku").onclick=e=>knobClick(UHF,e);
+function tune(i){cur=(i+CH.length)%CH.length;last="";fx();knobs();drawGuide();setTimeout(tick,500)}
 function fmt(a){return a?(a.seg.k=="ad"?"Commercial break":a.seg.t):"&mdash;"}
 function drawGuide(){
  const T=Math.floor(Date.now()/1000);
@@ -264,7 +304,7 @@ $("lgo").onclick=tryUnlock;$("lpw").onkeydown=e=>{if(e.key=="Enter")tryUnlock()}
 $("gd").onclick=()=>pane("guide");$("ed").onclick=()=>pane("editor");
 $("up").onclick=()=>on&&tune(cur+1);$("dn").onclick=()=>on&&tune(cur-1);
 $("gt").onclick=e=>{const r=e.target.closest("tr.row");if(r&&on)tune(+r.dataset.i)};
-$("power").onclick=()=>{on=true;$("power").remove();cur=1;last="";tick();osd();drawGuide()};
+$("power").onclick=()=>{on=true;$("power").remove();cur=1;last="";tick();fx();knobs();drawGuide()};
 (()=>{let y0=null;const t=$("touch");
  t.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});
  t.addEventListener("touchend",e=>{if(y0==null||!on)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
